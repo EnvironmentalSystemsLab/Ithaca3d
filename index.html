@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ithaca3d</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233536;font:14px/1.45 system-ui,sans-serif;background:#e6ebe7}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+aside,nav,footer{position:absolute;background:#fffefaed;border:1px solid #fff;border-radius:14px;box-shadow:0 6px 24px #213c4120;backdrop-filter:blur(14px)}
+aside{top:20px;left:20px;width:232px;padding:17px 18px;max-height:calc(100dvh - 100px);overflow:auto}
+h1{font-size:20px;letter-spacing:-.7px;line-height:1;margin:0 0 8px}small,footer,button{font-size:12px}
+small{color:#607173}section{border-top:1px solid #dfe4df;margin-top:14px;padding-top:12px}
+label,button{cursor:pointer}label,dt,dd{display:flex;align-items:center}label{gap:7px;padding:4px 0}
+input{accent-color:#147461;margin:0;width:15px;height:15px}select,button{font:inherit;color:inherit;background:white;border-radius:7px;border:1px solid #cdd7d1;padding:7px 8px}
+select{width:100%;margin:5px 0 9px}button:hover{background:#e4eeea}button:active{background:#c2dcd4}
+nav{top:20px;right:20px;display:flex;gap:4px;padding:5px}nav button{background:transparent;border:0;font-size:13px}
+footer{bottom:18px;left:20px;display:flex;align-items:center;gap:18px;padding:10px 14px;color:#516562}
+i{border-radius:3px;display:inline-block;width:11px;height:11px;margin-right:5px}
+#key{display:flex;flex-wrap:wrap;gap:7px 11px;font-size:12px}#key span{display:flex;align-items:center}
+dd{text-align:right;overflow-wrap:anywhere;max-width:110px}dl{display:grid;grid-template-columns:1fr auto;margin:8px 0;font-size:12px;gap:5px}dd{margin:0;justify-content:end;font-variant-numeric:tabular-nums}dt{color:#657677}
+#detail button{font-size:12px;margin:6px 5px 0 0}#bar{display:inline-block;border:solid #516562;border-width:0 1px 2px;height:6px;margin-right:8px}
+#north{position:absolute;bottom:22px;right:28px;font-weight:bold;text-align:center}#needle{font-size:34px;color:#245948;line-height:1}
+@media(max-width:680px){aside{width:188px;left:8px;top:8px;padding:12px}nav{top:8px;right:8px;flex-direction:column}footer{left:8px;bottom:8px}footer span:last-child{display:none}}
+#lidarToggle{display:flex;align-items:center;justify-content:space-between}
+#solo{font-size:12px;padding:4px 8px;color:#0f695a}
+#solo[aria-pressed=true]{background:#196555;color:white;border-color:#196555}
+#lidarSettings{padding:7px 0 3px}
+#lidarSettings select{margin:0 0 10px;font-size:13px}
+#ramp{height:8px;border-radius:4px}
+#ticks,.rangeTitle{display:flex;justify-content:space-between;font-size:12px;color:#475c60}
+#ticks{margin:3px 0 10px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:2px 0 6px;cursor:pointer}
+#lidarSettings label{font-size:13px}
+#classes{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:12px;margin:0 0 10px}
+#classes[hidden]{display:none}
+body.solo #north,body.solo #needle{color:#d8ecea}
+#crownFilter{font-size:12px;padding:1px 0 5px 22px;color:#425962}
+#crownFilter summary{cursor:pointer}
+#crownFilter output{float:right;font-weight:600}
+#crownFilter input{margin-top:7px}
+#cells{position:sticky;top:0;z-index:2;background:#fffefa;box-shadow:0 -12px 0 8px #fffefa,0 0 0 5px #fffefa}
+</style>
+<canvas aria-label="Interactive neighbourhood model"></canvas>
+<aside>
+<h1>Ithaca3d</h1>
+<small id="stats"></small>
+<select id="cells" aria-label="Tile" hidden></select>
+<form id="search" style="display:flex;gap:4px;margin-top:10px">
+<input id="identifier" type="search" placeholder="Building ID or UBID" aria-label="Building ID or UBID" style="flex:1;min-width:0;height:auto;border:1px solid #cdd7d1;border-radius:6px;padding:5px">
+<button style="font-size:12px;padding:5px 8px">Find</button></form>
+<section>
+<label><input type="checkbox" id="build" checked>Buildings</label>
+<label><input type="checkbox" id="trees" checked>Trees</label>
+<details id="crownFilter">
+<summary>Min. crown points <output id="crownLabel"></output></summary>
+<input type="range" id="crownMin" min="0" max="100" step="1" aria-label="Minimum crown returns">
+<small id="crownHelp"></small>
+</details>
+<label><input type="checkbox" id="edges">Triangle edges</label>
+<div id="lidarToggle">
+<label><input type="checkbox" id="points">LiDAR</label>
+<button id="solo" aria-pressed="false">LiDAR only</button>
+</div>
+<div id="lidarSettings" hidden>
+<select id="pointColor" aria-label="LiDAR colors">
+<option>Height above ground</option><option>Elevation</option><option>LAS classification</option>
+</select>
+<div id="gradient"><div id="ramp"></div><div id="ticks"></div></div>
+<div id="classes" hidden></div>
+<div id="heightLimit">
+<div class="rangeTitle"><span>Height limit</span><output id="heightLabel"></output></div>
+<input type="range" id="heightMax" aria-label="Height limit in metres" min="5" max="100" step="1" value="25">
+</div>
+<div class="rangeTitle"><span>Point size</span><output id="sizeLabel"></output></div>
+<input type="range" id="pointSize" aria-label="Point size" min="1" max="8" value="2.5" step=".5">
+<label><input type="checkbox" id="hideGround" checked>Hide ground</label>
+</div>
+</section>
+<section id="surfacePanel">
+<small>Surface display</small>
+<select id="mode" aria-label="Surface display">
+<option>Semantics</option><option>Roof planes</option><option>Roof error · P90</option><option>Inference</option>
+</select>
+<div id="key"></div>
+</section>
+<section id="review"><small id="queue"></small><br>
+<button id="next" style="margin-top:7px;width:100%;font-size:13px">Inspect next building →</button></section>
+<section id="detail"><small>Click a building to inspect it.</small></section>
+<details id="credits" hidden style="font-size:11px;overflow-wrap:anywhere"><summary>Data sources</summary></details>
+</aside>
+<input id="file" type="file" accept=".json,.gz,.jsonl" multiple hidden>
+<nav><button id="open">Open tile</button><button id="reset">Reset</button><button id="top">Plan</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button></nav>
+<footer><span><b id="bar"></b><span id="scale"></span></span><span id="crs"></span><span>Drag to orbit · Shift + drag to pan · Scroll to zoom</span></footer>
+<div id="north">N<div id="needle">↑</div></div>
+<script>/* Earcut 3.0.2
+ISC License
+
+Copyright (c) 2024, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+*/
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).earcut={})}(this,function(e){"use strict";function t(e,t,n,r,x){let i;if(x===k(e,t,n,r)>0)for(let x=t;x<n;x+=r)i=w(x/r|0,e[x],e[x+1],i);else for(let x=n-r;x>=t;x-=r)i=w(x/r|0,e[x],e[x+1],i);return i&&Z(i,i.next)&&(z(i),i=i.next),i}function n(e,t){if(!e)return e;t||(t=e);let n,r=e;do{if(n=!1,r.steiner||!Z(r,r.next)&&0!==a(r.prev,r,r.next))r=r.next;else{if(z(r),r=t=r.prev,r===r.next)break;n=!0}}while(n||r!==t);return t}function r(e,t,f,l,c,p,s){if(!e)return;!s&&p&&function(e,t,n,r){let x=e;do{0===x.z&&(x.z=y(x.x,x.y,t,n,r)),x.prevZ=x.prev,x.nextZ=x.next,x=x.next}while(x!==e);x.prevZ.nextZ=null,x.prevZ=null,function(e){let t,n=1;do{let r,x=e;e=null;let i=null;for(t=0;x;){t++;let o=x,u=0;for(let e=0;e<n&&(u++,o=o.nextZ,o);e++);let f=n;for(;u>0||f>0&&o;)0!==u&&(0===f||!o||x.z<=o.z)?(r=x,x=x.nextZ,u--):(r=o,o=o.nextZ,f--),i?i.nextZ=r:e=r,r.prevZ=i,i=r;x=o}i.nextZ=null,n*=2}while(t>1)}(x)}(e,l,c,p);let v=e;for(;e.prev!==e.next;){const y=e.prev,h=e.next;if(p?i(e,l,c,p):x(e))t.push(y.i,e.i,h.i),z(e),e=h.next,v=h.next;else if((e=h)===v){s?1===s?r(e=o(n(e),t),t,f,l,c,p,2):2===s&&u(e,t,f,l,c,p):r(n(e),t,f,l,c,p,1);break}}}function x(e){const t=e.prev,n=e,r=e.next;if(a(t,n,r)>=0)return!1;const x=t.x,i=n.x,o=r.x,u=t.y,f=n.y,l=r.y,c=Math.min(x,i,o),y=Math.min(u,f,l),p=Math.max(x,i,o),s=Math.max(u,f,l);let h=r.next;for(;h!==t;){if(h.x>=c&&h.x<=p&&h.y>=y&&h.y<=s&&v(x,u,i,f,o,l,h.x,h.y)&&a(h.prev,h,h.next)>=0)return!1;h=h.next}return!0}function i(e,t,n,r){const x=e.prev,i=e,o=e.next;if(a(x,i,o)>=0)return!1;const u=x.x,f=i.x,l=o.x,c=x.y,p=i.y,s=o.y,h=Math.min(u,f,l),Z=Math.min(c,p,s),d=Math.max(u,f,l),M=Math.max(c,p,s),m=y(h,Z,t,n,r),g=y(d,M,t,n,r);let b=e.prevZ,w=e.nextZ;for(;b&&b.z>=m&&w&&w.z<=g;){if(b.x>=h&&b.x<=d&&b.y>=Z&&b.y<=M&&b!==x&&b!==o&&v(u,c,f,p,l,s,b.x,b.y)&&a(b.prev,b,b.next)>=0)return!1;if(b=b.prevZ,w.x>=h&&w.x<=d&&w.y>=Z&&w.y<=M&&w!==x&&w!==o&&v(u,c,f,p,l,s,w.x,w.y)&&a(w.prev,w,w.next)>=0)return!1;w=w.nextZ}for(;b&&b.z>=m;){if(b.x>=h&&b.x<=d&&b.y>=Z&&b.y<=M&&b!==x&&b!==o&&v(u,c,f,p,l,s,b.x,b.y)&&a(b.prev,b,b.next)>=0)return!1;b=b.prevZ}for(;w&&w.z<=g;){if(w.x>=h&&w.x<=d&&w.y>=Z&&w.y<=M&&w!==x&&w!==o&&v(u,c,f,p,l,s,w.x,w.y)&&a(w.prev,w,w.next)>=0)return!1;w=w.nextZ}return!0}function o(e,t){let r=e;do{const n=r.prev,x=r.next.next;!Z(n,x)&&d(n,r,r.next,x)&&g(n,x)&&g(x,n)&&(t.push(n.i,r.i,x.i),z(r),z(r.next),r=e=x),r=r.next}while(r!==e);return n(r)}function u(e,t,x,i,o,u){let f=e;do{let e=f.next.next;for(;e!==f.prev;){if(f.i!==e.i&&h(f,e)){let l=b(f,e);return f=n(f,f.next),l=n(l,l.next),r(f,t,x,i,o,u,0),void r(l,t,x,i,o,u,0)}e=e.next}f=f.next}while(f!==e)}function f(e,t){let n=e.x-t.x;if(0===n&&(n=e.y-t.y,0===n)){n=(e.next.y-e.y)/(e.next.x-e.x)-(t.next.y-t.y)/(t.next.x-t.x)}return n}function l(e,t){const r=function(e,t){let n=t;const r=e.x,x=e.y;let i,o=-1/0;if(Z(e,n))return n;do{if(Z(e,n.next))return n.next;if(x<=n.y&&x>=n.next.y&&n.next.y!==n.y){const e=n.x+(x-n.y)*(n.next.x-n.x)/(n.next.y-n.y);if(e<=r&&e>o&&(o=e,i=n.x<n.next.x?n:n.next,e===r))return i}n=n.next}while(n!==t);if(!i)return null;const u=i,f=i.x,l=i.y;let y=1/0;n=i;do{if(r>=n.x&&n.x>=f&&r!==n.x&&s(x<l?r:o,x,f,l,x<l?o:r,x,n.x,n.y)){const t=Math.abs(x-n.y)/(r-n.x);g(n,e)&&(t<y||t===y&&(n.x>i.x||n.x===i.x&&c(i,n)))&&(i=n,y=t)}n=n.next}while(n!==u);return i}(e,t);if(!r)return t;const x=b(r,e);return n(x,x.next),n(r,r.next)}function c(e,t){return a(e.prev,e,t.prev)<0&&a(t.next,e,e.next)<0}function y(e,t,n,r,x){return(e=1431655765&((e=858993459&((e=252645135&((e=16711935&((e=(e-n)*x|0)|e<<8))|e<<4))|e<<2))|e<<1))|(t=1431655765&((t=858993459&((t=252645135&((t=16711935&((t=(t-r)*x|0)|t<<8))|t<<4))|t<<2))|t<<1))<<1}function p(e){let t=e,n=e;do{(t.x<n.x||t.x===n.x&&t.y<n.y)&&(n=t),t=t.next}while(t!==e);return n}function s(e,t,n,r,x,i,o,u){return(x-o)*(t-u)>=(e-o)*(i-u)&&(e-o)*(r-u)>=(n-o)*(t-u)&&(n-o)*(i-u)>=(x-o)*(r-u)}function v(e,t,n,r,x,i,o,u){return!(e===o&&t===u)&&s(e,t,n,r,x,i,o,u)}function h(e,t){return e.next.i!==t.i&&e.prev.i!==t.i&&!function(e,t){let n=e;do{if(n.i!==e.i&&n.next.i!==e.i&&n.i!==t.i&&n.next.i!==t.i&&d(n,n.next,e,t))return!0;n=n.next}while(n!==e);return!1}(e,t)&&(g(e,t)&&g(t,e)&&function(e,t){let n=e,r=!1;const x=(e.x+t.x)/2,i=(e.y+t.y)/2;do{n.y>i!=n.next.y>i&&n.next.y!==n.y&&x<(n.next.x-n.x)*(i-n.y)/(n.next.y-n.y)+n.x&&(r=!r),n=n.next}while(n!==e);return r}(e,t)&&(a(e.prev,e,t.prev)||a(e,t.prev,t))||Z(e,t)&&a(e.prev,e,e.next)>0&&a(t.prev,t,t.next)>0)}function a(e,t,n){return(t.y-e.y)*(n.x-t.x)-(t.x-e.x)*(n.y-t.y)}function Z(e,t){return e.x===t.x&&e.y===t.y}function d(e,t,n,r){const x=m(a(e,t,n)),i=m(a(e,t,r)),o=m(a(n,r,e)),u=m(a(n,r,t));return x!==i&&o!==u||(!(0!==x||!M(e,n,t))||(!(0!==i||!M(e,r,t))||(!(0!==o||!M(n,e,r))||!(0!==u||!M(n,t,r)))))}function M(e,t,n){return t.x<=Math.max(e.x,n.x)&&t.x>=Math.min(e.x,n.x)&&t.y<=Math.max(e.y,n.y)&&t.y>=Math.min(e.y,n.y)}function m(e){return e>0?1:e<0?-1:0}function g(e,t){return a(e.prev,e,e.next)<0?a(e,t,e.next)>=0&&a(e,e.prev,t)>=0:a(e,t,e.prev)<0||a(e,e.next,t)<0}function b(e,t){const n=j(e.i,e.x,e.y),r=j(t.i,t.x,t.y),x=e.next,i=t.prev;return e.next=t,t.prev=e,n.next=x,x.prev=n,r.next=n,n.prev=r,i.next=r,r.prev=i,r}function w(e,t,n,r){const x=j(e,t,n);return r?(x.next=r.next,x.prev=r,r.next.prev=x,r.next=x):(x.prev=x,x.next=x),x}function z(e){e.next.prev=e.prev,e.prev.next=e.next,e.prevZ&&(e.prevZ.nextZ=e.nextZ),e.nextZ&&(e.nextZ.prevZ=e.prevZ)}function j(e,t,n){return{i:e,x:t,y:n,prev:null,next:null,z:0,prevZ:null,nextZ:null,steiner:!1}}function k(e,t,n,r){let x=0;for(let i=t,o=n-r;i<n;i+=r)x+=(e[o]-e[i])*(e[i+1]+e[o+1]),o=i;return x}e.default=function(e,n,x=2){const i=n&&n.length,o=i?n[0]*x:e.length;let u=t(e,0,o,x,!0);const c=[];if(!u||u.next===u.prev)return c;let y,s,v;if(i&&(u=function(e,n,r,x){const i=[];for(let r=0,o=n.length;r<o;r++){const u=t(e,n[r]*x,r<o-1?n[r+1]*x:e.length,x,!1);u===u.next&&(u.steiner=!0),i.push(p(u))}i.sort(f);for(let e=0;e<i.length;e++)r=l(i[e],r);return r}(e,n,u,x)),e.length>80*x){y=e[0],s=e[1];let t=y,n=s;for(let r=x;r<o;r+=x){const x=e[r],i=e[r+1];x<y&&(y=x),i<s&&(s=i),x>t&&(t=x),i>n&&(n=i)}v=Math.max(t-y,n-s),v=0!==v?32767/v:0}return r(u,c,x,y,s,v,0),c},e.deviation=function(e,t,n,r){const x=t&&t.length,i=x?t[0]*n:e.length;let o=Math.abs(k(e,0,i,n));if(x)for(let r=0,x=t.length;r<x;r++){const i=t[r]*n,u=r<x-1?t[r+1]*n:e.length;o-=Math.abs(k(e,i,u,n))}let u=0;for(let t=0;t<r.length;t+=3){const x=r[t]*n,i=r[t+1]*n,o=r[t+2]*n;u+=Math.abs((e[x]-e[o])*(e[i+1]-e[x+1])-(e[x]-e[i])*(e[o+1]-e[x+1]))}return 0===o&&0===u?0:Math.abs((u-o)/o)},e.flatten=function(e){const t=[],n=[],r=e[0][0].length;let x=0,i=0;for(const o of e){for(const e of o)for(let n=0;n<r;n++)t.push(e[n]);i&&(x+=i,n.push(x)),i=o.length}return{vertices:t,holes:n,dimensions:r}},Object.defineProperty(e,"__esModule",{value:!0})});
+</script>
+<script>
+let data={"web":true,"templates":{"templates":[{"type":"Solid","lod":"2","boundaries":[[[[0,1,5]],[[1,6,5]],[[1,2,6]],[[2,7,6]],[[2,3,7]],[[3,8,7]],[[3,4,8]],[[4,9,8]],[[4,0,9]],[[0,5,9]],[[10,1,0]],[[11,5,6]],[[10,2,1]],[[11,6,7]],[[10,3,2]],[[11,7,8]],[[10,4,3]],[[11,8,9]],[[10,0,4]],[[11,9,5]]]]},{"type":"Solid","lod":"2","boundaries":[[[[12,13,18]],[[13,19,18]],[[13,14,19]],[[14,20,19]],[[14,15,20]],[[15,21,20]],[[15,16,21]],[[16,22,21]],[[16,17,22]],[[17,23,22]],[[17,12,23]],[[12,18,23]],[[12,14,13]],[[18,19,20]],[[12,15,14]],[[18,20,21]],[[12,16,15]],[[18,21,22]],[[12,17,16]],[[18,22,23]]]]}],"vertices-templates":[[0.8944271909999159,0,-0.44721359549995787],[0.27639320225002106,0.8506508083520399,-0.44721359549995787],[-0.7236067977499788,0.5257311121191337,-0.44721359549995787],[-0.7236067977499789,-0.5257311121191335,-0.44721359549995787],[0.27639320225002084,-0.85065080835204,-0.44721359549995787],[0.7236067977499789,0.5257311121191336,0.44721359549995787],[-0.27639320225002095,0.85065080835204,0.44721359549995787],[-0.8944271909999159,1.0953573965284052E-16,0.44721359549995787],[-0.2763932022500211,-0.8506508083520399,0.44721359549995787],[0.7236067977499788,-0.5257311121191338,0.44721359549995787],[0,0,-1],[0,0,1],[1,0,0],[0.5000000000000001,0.8660254037844386,0],[-0.4999999999999998,0.8660254037844387,0],[-1,1.2246467991473532E-16,0],[-0.5000000000000004,-0.8660254037844384,0],[0.5000000000000001,-0.8660254037844386,0],[1,0,1],[0.5000000000000001,0.8660254037844386,1],[-0.4999999999999998,0.8660254037844387,1],[-1,1.2246467991473532E-16,1],[-0.5000000000000004,-0.8660254037844384,1],[0.5000000000000001,-0.8660254037844386,1]]}};
+const $=id=>document.getElementById(id), canvas=document.querySelector('canvas');
+const gl=canvas.getContext('webgl',{antialias:true,alpha:false});
+if(!gl){$('detail').textContent='Enable WebGL to inspect this scene.';throw Error('WebGL unavailable')}
+const program=gl.createProgram();
+function shader(type,source){
+  const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(program,s);
+}
+const ramp=['3447a5','008ace','00b798','c6db46','ff9338','e34068'];
+const classColors=['84969f','f19a2d','129e70','6786c5'];
+const glslColor=h=>'vec3('+h.match(/../g).map(v=>(parseInt(v,16)/255).toFixed(5)).join(',')+')';
+$('ramp').style.background='linear-gradient(to right,'+ramp.map(h=>'#'+h).join(',')+')';
+['Ground','Building','Vegetation','Other'].forEach((name,i)=>{
+  const label=document.createElement('span'),chip=document.createElement('i');
+  chip.style.background='#'+classColors[i];label.append(chip,name);$('classes').append(label);
+});
+shader(gl.VERTEX_SHADER,`
+attribute vec3 p,col,anchor,dimensions;
+uniform int treePart;
+uniform vec3 center,right,up,eye;
+uniform float size,bias;
+uniform mediump int pointMode;
+uniform bool hideGround;
+uniform vec2 limits;
+varying vec3 color;
+vec3 rampColor(float t){
+  float k=clamp(t,0.,1.)*5.;
+  ${ramp.slice(1).map((h,i)=>'if(k<'+(i+1)+'.)return mix('+glslColor(ramp[i])+','+glslColor(h)+',k-'+i+'.);').join('\n')}
+  return ${glslColor(ramp[5])};
+}
+void main(){
+  vec3 v=p-center;
+  gl_Position=vec4(dot(v,right),dot(v,up),-dot(v,eye)+bias,1.);
+  gl_PointSize=size;
+  color=col;
+  if(treePart>0){
+    v=anchor-center+(treePart==1?p*dimensions.x+vec3(0.,0.,dimensions.y):p*vec3(dimensions.zz,dimensions.y));
+    gl_Position=vec4(dot(v,right),dot(v,up),-dot(v,eye),1.);
+  }else if(pointMode==4){
+    v.z+=col.y;
+    gl_Position=vec4(dot(v,right),dot(v,up),-dot(v,eye),1.);
+    gl_PointSize=max(1.,size*col.x);
+    color=vec3(.39,.575,.425);
+  }else if(pointMode>0){
+    // Point attributes are height above terrain, LAS class and terrain availability.
+    bool known=col.z>0.;
+    bool ground=col.y==2. || (known && col.x<.4);
+    if(hideGround && ground)gl_Position=vec4(2.,2.,2.,1.);
+    if(pointMode==3){
+      color=col.y==2.?${glslColor(classColors[0])}:col.y==6.?${glslColor(classColors[1])}:
+        (col.y>=3. && col.y<=5.)?${glslColor(classColors[2])}:${glslColor(classColors[3])};
+    }else{
+      float h=pointMode==1?col.x:p.z;
+      color=rampColor((h-limits.x)/(limits.y-limits.x));
+      if(pointMode==1 && !known)color=vec3(.55,.59,.63);
+    }
+    if(ground)gl_PointSize=max(1.,size*.62);
+  }
+}`);
+shader(gl.FRAGMENT_SHADER,`
+precision mediump float;
+varying vec3 color;
+uniform mediump int pointMode;
+void main(){
+  if(pointMode>0 && distance(gl_PointCoord,vec2(.5))>.5)discard;
+  float light=pointMode==4 ? 1.12-.32*gl_PointCoord.y-.12*gl_PointCoord.x : 1.;
+  gl_FragColor=vec4(color*light,1.);
+}`);
+gl.linkProgram(program);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+gl.clearColor(.90,.92,.903,1);
+const loc=name=>gl.getUniformLocation(program,name),pos=gl.getAttribLocation(program,'p'),rgb=gl.getAttribLocation(program,'col');
+gl.enableVertexAttribArray(pos);gl.enableVertexAttribArray(rgb);
+const colors=['c47850','fdf5db','ac694f','767d79','6f9c73','946848'];
+const palette=['007e82','e8ab57','9e82b7','c75e54','5c9acc','85a45c','d984a6'];
+const error=['4a997f','e3b24b','cf5845','929ea2'];
+const hex=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const times=(a,k)=>a.map(x=>x*k);
+function buffer(a){
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,a instanceof Float32Array?a:new Float32Array(a),gl.STATIC_DRAW);
+  return {b,n:a.length/6};
+}
+let selected=-1,buildings,wire,trees,cloud,az,el,center,zoom,unit,right,up,eye;
+// Allocate contiguous GPU upload storage for the city overview.
+function batch(size){
+  const values=new Float32Array(size);
+  let cursor=0;
+  return {push(...entry){values.set(entry,cursor);cursor+=entry.length},values};
+}
+function geometry(mesh,owner,fill,lines){
+  const {v,f}=mesh,b=data.buildings[owner],mode=$('mode').selectedIndex;
+  for(let i=0;i<f.length;i+=5){
+    const tri=[0,1,2].map(j=>v.slice(3*f[i+j],3*f[i+j]+3)),s=f[i+3];
+    let color=colors[s];
+    if(s===0){
+      if(mode===1)color=palette[f[i+4]%palette.length];
+      if(mode===2)color=error[b.p90Error==null?3:b.p90Error<.2?0:b.p90Error<.5?1:2];
+      if(mode===3)color=b.inferred?'c57742':'42877a';
+    }
+    const normal=cross(sub(tri[1],tri[0]),sub(tri[2],tri[0]));
+    const light=.78+.30*dot(normal,[-.39,-.48,.78])/(Math.hypot(...normal)||1);
+    const tint=times(hex(color),light);
+    for(let j=0;j<3;j++){
+      fill.push(...tri[j],...tint);
+      if(lines && ($('edges').checked || owner===selected)){
+        const c=owner===selected?[.01,.26,.85]:[.25,.25,.25];
+        lines.push(...tri[j],...c,...tri[(j+1)%3],...c);
+      }
+    }
+
+  }
+}
+function refresh(){
+
+  if(buildings){gl.deleteBuffer(buildings.b);gl.deleteBuffer(wire.b)}
+  const size=data.buildings.reduce((n,b)=>n+b.mesh.f.length/5*18,0);
+  const edgeSize=$('edges').checked?size*2:(data.buildings[selected]?.mesh.f.length||0)/5*36;
+  const a=batch(size),l=batch(edgeSize);
+  data.buildings.forEach((b,i)=>geometry(b.mesh,i,a,l));
+  buildings=buffer(a.values);wire=buffer(l.values);
+  const items=[
+    [['Roof',colors[0]],['Facade',colors[1]],['Step',colors[2]],['Crown',colors[4]]],
+    [['One color per roof patch',palette[0]]],
+    [['< 0.2 m',error[0]],['0.2–0.5 m',error[1]],['≥ 0.5 m',error[2]],['No data',error[3]]],
+    [['Fitted','42877a'],['Inferred / simplified','c57742']]
+  ][$('mode').selectedIndex];
+  $('key').replaceChildren(...items.map(([name,color])=>{
+    const span=document.createElement('span'),chip=document.createElement('i');
+    chip.style.background='#'+color;span.append(chip,name);return span;
+  }));
+  draw();
+}
+function render(buf,mode,bias){
+  gl.uniform1i(loc('pointMode'),mode===gl.POINTS?$('pointColor').selectedIndex+1:0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf.b);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,24,0);
+  gl.vertexAttribPointer(rgb,3,gl.FLOAT,false,24,12);gl.uniform1f(loc('bias'),bias);gl.drawArrays(mode,0,buf.n);
+}
+function draw(){
+  if(!data.width)return;
+  const dpr=Math.min(2,devicePixelRatio),w=innerWidth,h=innerHeight;
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    canvas.width=w*dpr;canvas.height=h*dpr;gl.viewport(0,0,canvas.width,canvas.height);
+  }
+  unit=Math.min(w/data.width,h/data.height)*zoom;
+  const c=Math.cos(az),s=Math.sin(az),a=Math.sin(el),b=Math.cos(el);
+  right=[c,s,0];up=[-s*a,c*a,b];eye=[s*b,-c*b,a];
+  gl.uniform3fv(loc('right'),times(right,2*unit/w));gl.uniform3fv(loc('up'),times(up,2*unit/h));
+  gl.uniform3fv(loc('eye'),times(eye,1/(data.width+data.height+2000)));
+  gl.uniform3fv(loc('center'),center);
+  gl.uniform1f(loc('size'),dpr*Number($('pointSize').value));
+  gl.uniform1i(loc('hideGround'),$('hideGround').checked);
+  gl.uniform2fv(loc('limits'),$('pointColor').selectedIndex===0?[0,+$('heightMax').value]:elevation);
+  const solo=$('points').checked&&!$('build').checked&&!$('trees').checked;
+  document.body.classList.toggle('solo',solo);
+  $('solo').setAttribute('aria-pressed',String(solo));
+  $('solo').textContent=solo?'Show model':'LiDAR only';
+  $('lidarSettings').hidden=!$('points').checked;
+  $('surfacePanel').hidden=solo;
+  $('crownFilter').hidden=!$('trees').checked || data.trees.length===0 || data.minCrownPoints==null;
+  $('review').hidden=solo||queue.length===0;
+  $('detail').hidden=solo;
+  if(solo)gl.clearColor(.044,.075,.117,1);else gl.clearColor(.90,.92,.903,1);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  if($('build').checked){render(buildings,gl.TRIANGLES,0);render(wire,gl.LINES,-.00004)}
+  if($('trees').checked){
+    if(data.instances)drawForest(dpr,w,h);
+    else render(trees,gl.TRIANGLES,0);
+  }
+  if($('points').checked)render(cloud,gl.POINTS,-.00008);
+  const step=Math.pow(10,Math.floor(Math.log10(95/unit))),scale=[5,2,1].find(n=>n*step*unit<=96)*step;
+  $('bar').style.width=scale*unit+'px';$('scale').textContent=+scale.toPrecision(2)+' m';
+  $('needle').style.transform='rotate('+Math.atan2(s,c*a)+'rad)';
+}
+function pick(x,y){
+  let depth=-Infinity;selected=-1;
+  if($('build').checked)for(const [owner,item] of data.buildings.entries()){
+    const {v,f}=item.mesh;
+    const projected=[];
+    for(let i=0;i<v.length;i+=3){
+      const p=sub(v.slice(i,i+3),center);
+      projected.push([dot(p,right),dot(p,up),dot(p,eye)]);
+    }
+    const px=(x-innerWidth/2)/unit,py=(innerHeight/2-y)/unit;
+    if(projected.every(v=>v[0]<px)||projected.every(v=>v[0]>px)||
+       projected.every(v=>v[1]<py)||projected.every(v=>v[1]>py))continue;
+    for(let i=0;i<f.length;i+=5){
+    const a=projected[f[i]],b=projected[f[i+1]],c=projected[f[i+2]];
+    const u=sub(b,a),v=sub(c,a),d=u[0]*v[1]-u[1]*v[0];
+    if(Math.abs(d)<1e-8)continue;
+    const dx=(x-innerWidth/2)/unit-a[0],dy=(innerHeight/2-y)/unit-a[1];
+    const p=(dx*v[1]-dy*v[0])/d,q=(dy*u[0]-dx*u[1])/d,z=a[2]+p*u[2]+q*v[2];
+    if(p>=0 && q>=0 && p+q<=1 && z>depth){depth=z;selected=owner}
+    }
+  }
+  inspect();
+}
+function inspect(){
+  const b=data.buildings[selected],panel=$('detail');
+  panel.replaceChildren();
+  if(!b){panel.textContent='Click a building to inspect it.';refresh();return}
+  const title=document.createElement('strong'),dl=document.createElement('dl'),focus=document.createElement('button');
+  title.textContent='Building '+b.id;
+  const fmt=e=>e==null?'—':e.toFixed(2)+' m';
+  for(const [name,value] of [['Roof',b.method],['Inferred',b.inferred?'Yes':'No'],['Coverage',Math.round(b.coverage*100)+'%'],
+    ['Roof samples',b.samples],['Median error',fmt(b.medianError)],['P90 error',fmt(b.p90Error)],
+    ['Volume',Math.round(b.volume)+' m³'],['Triangles',b.mesh.f.length/5],['Ground',b.groundSource],
+    ['Zoning',b.zoning],['Use code',b.source?.UseClassification],['Address',b.source?.AddressCalc],
+    ['UBID',b.ubid],['CityJSON ID',b.objectId]]){
+    if(value==null)continue;
+    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=value;dl.append(dt,dd);
+  }
+  focus.textContent='Focus';
+  focus.onclick=()=>{
+    const axes=[0,1,2].map(i=>b.mesh.v.filter((v,j)=>j%3===i));
+    center=axes.map(a=>(Math.min(...a)+Math.max(...a))/2);
+    zoom=Math.min(data.width,data.height)*.48/Math.max(...axes.map(a=>Math.max(...a)-Math.min(...a)));draw()
+  };
+  panel.append(title,document.createElement('br'),focus);
+  if(b.cell && bundle && data===overview){
+    const visit=document.createElement('button');
+    visit.textContent='Inspect tile';
+    visit.onclick=()=>showCell(b.cell,b.objectId);
+    panel.append(visit);
+  }
+  panel.append(dl);
+  if(b.tile){
+    const file=document.createElement('small');file.style.cssText='display:block;overflow-wrap:anywhere;user-select:all;margin-top:8px';
+    file.textContent=b.tile;panel.append(file);
+  }
+  panel.scrollIntoView({block:'nearest'});
+  refresh();
+}
+$('search').onsubmit=e=>{
+  e.preventDefault();
+  const id=$('identifier').value.trim();
+  if(!id)return;
+  const index=data.buildings.findIndex(b=>String(b.id)===id || b.objectId===id || b.ubid===id.toUpperCase());
+  if(index<0){$('detail').textContent='No matching building in this scene.';return}
+  selected=index;$('build').checked=true;inspect();$('detail').querySelector('button').click();
+};
+function reviewQueue(){return data.buildings.map((b,i)=>i).filter(i=>{
+  const b=data.buildings[i]; return b.inferred || b.p90Error>=.5 || b.p90Error==null;
+}).sort((i,j)=>(data.buildings[j].p90Error??Infinity)-(data.buildings[i].p90Error??Infinity));
+}
+let current=0,queue=[];
+$('next').onclick=()=>{
+  selected=queue[current++%queue.length];
+  $('build').checked=true;
+  $('queue').textContent='Review '+((current-1)%queue.length+1)+' of '+queue.length;
+  inspect();$('detail').querySelector('button').click();
+};
+function reset(){az=.45;el=.83;center=data.home??[0,0,5];zoom=data.home ? .84 : .94;current=0;$('queue').textContent=queue.length+' inferred or high-error roofs';selected=-1;$('detail').textContent='Click a building to inspect it.';refresh()}
+function scale(k){zoom=Math.max(.15,Math.min(120,zoom*k));draw()}
+let drag;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,pan:e.shiftKey||e.button!==0,start:center,az,el}};
+canvas.onpointermove=e=>{
+  if(!drag)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(drag.pan)center=drag.start.map((v,i)=>v+(dy*up[i]-dx*right[i])/unit);
+  else{az=drag.az-dx*.006;el=Math.max(.04,Math.min(Math.PI/2,drag.el+dy*.006))}
+  draw();
+};
+canvas.onpointerup=e=>{if(drag && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)pick(e.clientX,e.clientY);drag=null};
+canvas.onpointercancel=()=>drag=null;
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.0015))};
+$('reset').onclick=reset;$('top').onclick=()=>{az=0;el=Math.PI/2;draw()};
+$('plus').onclick=()=>scale(1.4);$('minus').onclick=()=>scale(1/1.4);
+let elevation=[0,1],restoreModel=null;
+function pointControls(){
+  const mode=$('pointColor').selectedIndex,high=+$('heightMax').value;
+  $('classes').hidden=mode!==2;$('gradient').hidden=mode===2;
+  $('heightLimit').hidden=mode!==0;
+  $('sizeLabel').textContent=$('pointSize').value+' px';
+  $('heightLabel').textContent=high+' m';
+  const lo=mode===0?0:elevation[0]+data.z,hi=mode===0?high:elevation[1]+data.z;
+  $('ticks').replaceChildren(...[lo,(lo+hi)/2,hi].map((v,i)=>{
+    const span=document.createElement('span');span.textContent=+v.toFixed(1)+' m'+(i===2?'+':'');return span;
+  }));
+}
+function restoreLayers(){
+  const [b,t]=restoreModel||[true,data.trees.length>0];
+  $('build').checked=b;$('trees').checked=t;restoreModel=null;
+}
+$('solo').onclick=()=>{
+  if($('solo').getAttribute('aria-pressed')==='true')restoreLayers();
+  else{
+    restoreModel=[$('build').checked,$('trees').checked];
+    if(!restoreModel.some(Boolean))restoreModel=null;
+    $('points').checked=true;$('build').checked=$('trees').checked=false;
+  }
+  draw();
+};
+for(const id of ['trees','build'])$(id).onchange=()=>{restoreModel=null;draw()};
+$('points').onchange=()=>{
+  if(!$('points').checked && !$('build').checked && !$('trees').checked)restoreLayers();
+  draw();
+};
+for(const id of ['heightMax','pointSize','pointColor','hideGround'])$(id).oninput=()=>{pointControls();draw()};
+$('edges').onchange=$('mode').onchange=refresh;
+// Render a prefix of the pre-sorted tree buffer. Only the reconstruction
+// engine has access to candidates discarded before the viewer was exported.
+function treeFilter(){
+  const limit=Number($('crownMin').value);
+  let count=0,vertices=0;
+  if(data.instances){
+    while(count<data.trees.length && data.trees[count]>=limit)count++;
+    vertices=count;
+  }else for(const t of data.trees){
+    if(t.support!=null && t.support<limit)break;
+    vertices+=t.f.length/5*3;count++;
+  }
+  trees.n=vertices;
+  $('crownLabel').textContent=limit;
+  $('crownHelp').textContent=count+' of '+data.trees.length+' trees shown. Export minimum '+(data.minCrownPoints??0)+'.';
+  $('stats').textContent=data.buildings.length+' buildings'+(data.trees.length?' · '+count+' trees':'');
+}
+$('crownMin').oninput=()=>{treeFilter();draw()};
+function loadScene(){
+  if(trees){gl.deleteBuffer(trees.b);gl.deleteBuffer(cloud.b)}
+  const minimum=data.minCrownPoints??0;
+  if(!data.instances)data.trees.sort((a,b)=>(b.support??0)-(a.support??0));
+  const maxSupport=data.instances?data.trees[0]:data.trees[0]?.support;
+  $('crownMin').max=Math.max(minimum+1,Math.min(Math.max(100,minimum+100),maxSupport??100));
+  $('crownMin').min=minimum;
+  $('crownMin').value=minimum;
+  $('crownFilter').open=false;
+  if(data.instances)trees=buffer(data.instances);
+  else{
+    const treeVertices=batch(data.trees.reduce((n,t)=>n+t.f.length/5*18,0));
+    data.trees.forEach(t=>geometry(t,-2,treeVertices,null));
+    trees=buffer(treeVertices.values);
+  }
+  const samples=batch(data.cloud.length/5*6),zs=[],heights=[];
+  for(let i=0;i<data.cloud.length;i+=5){
+    const z=data.cloud[i+2],h=data.cloud[i+4];
+    samples.push(data.cloud[i],data.cloud[i+1],z,data.cloud[i+3]===2?0:h??0,data.cloud[i+3],h===null?0:1);
+    zs.push(z);
+    if(h>.4)heights.push(h);
+  }
+  cloud=buffer(samples.values);
+  zs.sort((a,b)=>a-b);heights.sort((a,b)=>a-b);
+  const low=Math.floor((zs[Math.floor(zs.length*.01)]??0)+data.z);
+  const high=Math.ceil((zs[Math.floor(zs.length*.99)]??1)+data.z);
+  elevation=[low-data.z,Math.max(low+1,high)-data.z];
+  const limit=Math.ceil((heights[Math.floor(heights.length*.98)]??25)/5)*5;
+  $('heightMax').value=Math.max(5,Math.min(100,limit));
+  $('pointColor').selectedIndex=heights.length?0:1;
+  $('solo').hidden=!zs.length;
+  restoreModel=null;pointControls();
+  treeFilter();
+  $('crs').textContent='EPSG '+data.epsg;
+  $('points').checked=false;
+  $('points').disabled=data.cloud.length===0;
+  $('trees').disabled=data.trees.length===0;
+  $('identifier').value='';
+  $('trees').checked=data.trees.length>0;$('build').checked=true;
+  queue=reviewQueue();
+  $('review').hidden=queue.length===0;
+  reset();
+}
+function unpack(tile){
+  const kinds=['Roof','Facade','RoofWall','Ground','Crown','Trunk'];
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity;
+  for(const item of [...tile.buildings,...tile.trees]){
+    for(const {x,y,z} of item.mesh.vertices){
+      x0=Math.min(x,x0);x1=Math.max(x,x1);
+      y0=Math.min(y,y0);y1=Math.max(y,y1);
+      z0=Math.min(z,z0);z1=Math.max(z,z1);
+    }
+  }
+  if(!Number.isFinite(x0+x1+y0+y1+z0+z1))throw Error('Missing coordinates');
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,cz=(z0+z1)/2-5;
+  function pack(mesh){
+    const v=[],f=[];
+    for(const p of mesh.vertices)v.push(p.x-cx,p.y-cy,p.z-cz);
+    for(const t of mesh.faces){
+      const k=kinds.indexOf(t.surface);
+      if(k<0 || ![t.a,t.b,t.c].every(i=>Number.isInteger(i)&&i>=0&&i<mesh.vertices.length))throw Error('Invalid triangle');
+      f.push(t.a,t.b,t.c,k,t.plane);
+    }
+    return {v,f};
+  }
+  return {buildings:tile.buildings.map(b=>({...b,mesh:pack(b.mesh)})),trees:tile.trees.map(t=>({...pack(t.mesh),support:t.crownCells<3?0:t.crownPoints})),minCrownPoints:tile.minCrownPoints,
+    cloud:[],x:cx,y:cy,z:cz,width:Math.max(20,x1-x0,z1-z0),height:Math.max(20,y1-y0,z1-z0),epsg:tile.epsg};
+}
+// Offline reader for Lidar2LOD2 CityJSON and CityJSONSeq exports.
+let bundle=data.tiles?data:null;
+let overview;
+const instancing=gl.getExtension('ANGLE_instanced_arrays');
+const treeAnchor=gl.getAttribLocation(program,'anchor'),treeSize=gl.getAttribLocation(program,'dimensions');
+const visibleBuffer=gl.createBuffer();
+let treeShapes,visible;
+async function loadForest(scene,source){
+  if(scene.instances)return;
+  const blob=source.web?await (await fetch('./trees.bin.gz')).blob():
+    new Blob([Uint8Array.from(atob(source.forest),c=>c.charCodeAt(0))]);
+  const magic=new Uint8Array(await blob.slice(0,2).arrayBuffer());
+  const decoded=magic[0]===31 && magic[1]===139?
+    await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():await blob.arrayBuffer();
+  const bytes=new DataView(decoded),n=decoded.byteLength/28;
+  if(!Number.isInteger(n) || (source.count!=null && n!==source.count))throw Error('Invalid tree preview');
+  const values=new Float32Array(n*6),support=new Int32Array(n),offset=[scene.x,scene.y,scene.z,0,0,0];
+  let xmin=-scene.width/2,xmax=-xmin,ymin=-scene.height/2,ymax=-ymin;
+  for(let i=0;i<n;i++){
+    for(let k=0;k<6;k++)values[6*i+k]=bytes.getInt32(28*i+4*k,true)/100-offset[k];
+    support[i]=bytes.getInt32(28*i+24,true);
+    xmin=Math.min(xmin,values[6*i]);xmax=Math.max(xmax,values[6*i]);
+    ymin=Math.min(ymin,values[6*i+1]);ymax=Math.max(ymax,values[6*i+1]);
+  }
+  scene.home=[(xmin+xmax)/2,(ymin+ymax)/2,5];
+  scene.width=xmax-xmin;scene.height=ymax-ymin;
+  scene.instances=values;scene.trees=support;
+  visible=new Float32Array(values.length);
+  treeShapes=source.templates.templates.map((shape,k)=>{
+    const mesh={v:source.templates['vertices-templates'].flat(),f:[]};
+    for(const [ring] of shape.boundaries[0])mesh.f.push(...ring,4+k,-1);
+    const triangles=batch(mesh.f.length/5*18);
+    geometry(mesh,-2,triangles,null);
+    return buffer(triangles.values);
+  });
+}
+function attributes(buf,a,b){
+  gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,0);
+  gl.vertexAttribPointer(b,3,gl.FLOAT,false,24,12);
+}
+function drawForest(dpr,w,h){
+  if(!trees.n)return;
+  // At city scale the crowns are only a few pixels wide. Use shaded discs
+  // until zooming in far enough for crown facets and trunks to be visible.
+  if(!instancing || unit<.85){
+    attributes(trees.b,pos,rgb);
+    gl.uniform1i(loc('pointMode'),4);
+    gl.uniform1f(loc('size'),2*unit*dpr);
+    gl.drawArrays(gl.POINTS,0,trees.n);
+    gl.uniform1f(loc('size'),dpr*Number($('pointSize').value));
+    return;
+  }
+  const v=data.instances,halfW=w/(2*unit),halfH=h/(2*unit);
+  let end=0;
+  for(let i=0;i<6*trees.n;i+=6){
+    const x=v[i]-center[0],y=v[i+1]-center[1],z=v[i+2]-center[2];
+    if(Math.abs(x*right[0]+y*right[1])>halfW+v[i+3] ||
+       Math.abs(x*up[0]+y*up[1]+z*up[2])>halfH+v[i+3]+v[i+4])continue;
+    for(let k=0;k<6;k++)visible[end++]=v[i+k];
+  }
+  if(!end)return;
+  gl.uniform1i(loc('pointMode'),0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,visibleBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER,visible.subarray(0,end),gl.DYNAMIC_DRAW);
+  attributes(visibleBuffer,treeAnchor,treeSize);
+  for(const a of [treeAnchor,treeSize]){
+    gl.enableVertexAttribArray(a);instancing.vertexAttribDivisorANGLE(a,1);
+  }
+  treeShapes.forEach((shape,k)=>{
+    gl.uniform1i(loc('treePart'),k+1);
+    attributes(shape.b,pos,rgb);
+    instancing.drawArraysInstancedANGLE(gl.TRIANGLES,0,shape.n,end/6);
+  });
+  gl.uniform1i(loc('treePart'),0);
+  for(const a of [treeAnchor,treeSize]){
+    instancing.vertexAttribDivisorANGLE(a,0);gl.disableVertexAttribArray(a);
+  }
+}
+function triangulate(rings,vertices){
+  const outer=rings[0];
+  if(outer.length===3 && rings.length===1)return outer;
+  const origin=vertices[outer[0]];
+  const normal=[0,0,0];
+  for(let i=2;i<outer.length;i++){
+    const n=cross(sub(vertices[outer[i-1]],origin),sub(vertices[outer[i]],origin));
+    for(let k=0;k<3;k++)normal[k]+=n[k];
+  }
+  // Project along the largest normal component, including vertical walls.
+  const axis=normal.map(Math.abs).indexOf(Math.max(...normal.map(Math.abs)));
+  const ids=[],holes=[],xy=[];
+  for(const ring of rings){
+    if(ids.length)holes.push(ids.length);
+    for(const i of ring){
+      const p=vertices[i];
+      ids.push(i);xy.push(p[(axis+1)%3],p[(axis+2)%3]);
+    }
+  }
+  const indices=earcut.default(xy,holes);
+  if(!indices.length)throw Error('Degenerate polygon');
+  if(normal[axis]<0)indices.reverse();
+  return indices.map(i=>ids[i]);
+}
+
+function appendCity(scene,header,record,name){
+  const {scale,translate}=header.transform;
+  const points=record.vertices.map(p=>p.map((x,k)=>x*scale[k]+translate[k]));
+  const xyz=([x,y,z])=>({x,y,z});
+  for(const [objectId,obj] of Object.entries(record.CityObjects)){
+    const a=obj.attributes;
+    if(obj.type==='Building'){
+      const solid=obj.geometry[0],sem=solid.semantics;
+      const mesh={vertices:[],faces:[]};
+      // In an extract vertices are shared across objects. Keep only the referenced ones.
+      const remap=new Map();
+      function local(i){
+        if(!remap.has(i))remap.set(i,remap.size);
+        return remap.get(i);
+      }
+      solid.boundaries[0].forEach((rings,i)=>{
+        const tag=sem.surfaces[sem.values[0][i]];
+        const triangles=triangulate(rings,points);
+        for(let j=0;j<triangles.length;j+=3)mesh.faces.push({
+          a:local(triangles[j]),b:local(triangles[j+1]),c:local(triangles[j+2]),
+          surface:tag.role,plane:tag.roofPlane??-1
+        });
+      });
+      mesh.vertices=Array.from(remap.keys(),i=>xyz(points[i]));
+      scene.buildings.push({...a,id:a.sourceId,method:a.roofMethod,volume:a.volumeM3,
+        objectId,mesh,tile:name,cell:bundle?.tiles[name]?cellKey(name):null});
+    }else if(obj.type==='SolitaryVegetationObject'){
+      const templates=header['geometry-templates'];
+      const mesh={vertices:[],faces:[]};
+      for(const g of obj.geometry){
+        const template=templates.templates[g.template],anchor=points[g.boundaries[0]],m=g.transformationMatrix;
+        const mapped=new Map();
+        function index(i){
+          if(!mapped.has(i)){
+            const p=[...templates['vertices-templates'][i],1];
+            const position=anchor.map((v,k)=>v+dot(p,m.slice(k*4,k*4+4)));
+            mapped.set(i,mesh.vertices.push(xyz(position))-1);
+          }
+          return mapped.get(i);
+        }
+        for(const [ring] of template.boundaries[0]){
+          const [a,b,c]=ring.map(index);
+          mesh.faces.push({a,b,c,surface:g.template===0?'Crown':'Trunk',plane:-1});
+        }
+      }
+      scene.trees.push({mesh,crownCells:a.crownCells,crownPoints:a.crownPoints});
+    }
+  }
+}
+async function readScene(files,minimum){
+  const scene={buildings:[],trees:[],minCrownPoints:minimum};
+  for await(const {name,blob} of files){
+    const magic=new Uint8Array(await blob.slice(0,2).arrayBuffer());
+    const text=magic[0]===31 && magic[1]===139?
+      await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).text():await blob.text();
+    const lines=/\.jsonl(\.gz)?$/i.test(name)?text.trim().split('\n'):[text];
+    const head=JSON.parse(lines[0]);
+    if(head.type!=='CityJSON'){
+      if(head.buildings && head.trees)return unpack(head);
+      throw Error('Unsupported tile');
+    }
+    const epsg=Number(head.metadata.referenceSystem.split('/').pop());
+    if(scene.epsg && scene.epsg!==epsg)throw Error('Mixed coordinate systems');
+    scene.epsg=epsg;
+    if(lines.length===1)appendCity(scene,head,head,name);
+    else for(let i=1;i<lines.length;i++)appendCity(scene,head,JSON.parse(lines[i]),name);
+  }
+  return unpack(scene);
+}
+const cellKey=name=>name.split('/').pop().split('.')[0];
+function* embedded(names){
+  for(const name of names){
+    const raw=atob(bundle.tiles[name]),bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    yield {name,blob:new Blob([bytes])};
+  }
+}
+async function* webTiles(names){
+  for(let i=0;i<names.length;i+=6){
+    const batch=await Promise.all(names.slice(i,i+6).map(async name=>{
+      const response=await fetch('./'+name);
+      if(!response.ok)throw Error('Missing file '+name);
+      return {name,blob:await response.blob()};
+    }));
+    $('stats').textContent='Loading '+(i+batch.length)+' of '+names.length+' files…';
+    yield* batch;
+  }
+}
+async function startWeb(){
+  $('open').disabled=true;
+  $('stats').textContent='Loading city…';
+  try{
+    const response=await fetch('./catalogue.json');
+    if(!response.ok)throw Error('Missing catalogue.json');
+    const catalogue=await response.json();
+    const tiles=Object.create(null);
+    for(const t of catalogue.tiles){
+      if(!/^(buildings|vegetation)\/-?\d+_-?\d+\.city\.jsonl\.gz$/.test(t.file))throw Error('Unexpected tile name');
+      tiles[t.file]=true;
+    }
+    bundle={tiles,web:true,templates:data.templates,count:catalogue.trees,
+      minCrownPoints:catalogue.settings.minCrownPoints,sources:catalogue.dataset.sources};
+    startCity();
+  }catch(err){
+    $('stats').textContent='Cannot load city';
+    $('detail').textContent=location.protocol==='file:'?'Open the offline viewer or serve this folder over HTTP.':err.message;
+    $('open').disabled=false;
+  }
+}
+let loading=false;
+async function showCell(cell,objectId){
+  if(loading)return;
+  loading=true;
+  const select=$('cells'),previous=data;
+  select.disabled=true;$('open').disabled=true;
+  document.querySelector('aside').inert=true;
+  $('stats').textContent='Loading models…';
+  try{
+    if(!cell && overview)data=overview;
+    else{
+      const names=Object.keys(bundle.tiles).filter(n=>cell?cellKey(n)===cell:n.startsWith('buildings/'));
+      data=await readScene(bundle.web?webTiles(names):embedded(names),bundle.minCrownPoints);
+      if(!cell){
+        $('stats').textContent='Loading trees…';
+        await loadForest(data,bundle);
+        overview=data;
+      }
+    }
+    select.value=cell;
+    loadScene();
+    if(objectId){
+      selected=data.buildings.findIndex(b=>b.objectId===objectId);
+      inspect();
+    }
+  }catch(error){
+    data=previous;
+    $('stats').textContent='Unable to load models';
+    $('detail').textContent=error.message;
+    console.error(error);
+  }finally{select.disabled=false;$('open').disabled=false;document.querySelector('aside').inert=false;loading=false}
+}
+function startCity(){
+  const select=$('cells'),names=Object.keys(bundle.tiles);
+  select.add(new Option('City overview',''));
+  for(const cell of [...new Set(names.map(cellKey))].sort()){
+    const label=cell.replace('_',' · ')+(bundle.tiles['buildings/'+cell+'.city.jsonl.gz']?'':'  (trees)');
+    select.add(new Option(label,cell));
+  }
+  select.hidden=false;
+  select.onchange=()=>showCell(select.value);
+  for(const source of bundle.sources){
+    const p=document.createElement('p');p.textContent=source;$('credits').append(p);
+  }
+  $('credits').hidden=false;
+  showCell(names.some(n=>n.startsWith('buildings/'))?'':cellKey(names[0]));
+}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const files=Array.from(e.target.files,file=>({name:file.name,blob:file}));
+  if(!files.length)return;
+  try{
+    data=await readScene(files);
+    $('cells').selectedIndex=-1;
+    loadScene();
+    document.title=files[0].name+' · Ithaca3d';
+  }catch(err){
+    $('detail').textContent='Choose a Lidar2LOD2 tile, .city.json or .city.jsonl.gz file.';
+  }
+  e.target.value='';
+};
+
+window.onresize=draw;
+if(bundle)startCity();else if(data.web)startWeb();else if(data.forest)loadForest(data,data).then(loadScene);else loadScene();
+</script>
+</html>

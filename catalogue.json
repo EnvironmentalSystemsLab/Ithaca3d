@@ -1,0 +1,3777 @@
+{
+  "format": "CityJSONSeq 2.0",
+  "dataset": {
+    "id": "ithaca-2020",
+    "title": "Ithaca, New York | 2020 LiDAR reconstruction",
+    "expectedEpsg": 6347,
+    "verticalEpsg": 5703,
+    "sources": [
+      "NYSGPO Central Finger Lakes 2020 airborne LiDAR, 15 LAS tiles",
+      "Gheospatial Examples/IthacaFootprintData.geojson, 7,998 source features (EPSG:4269)",
+      "City of Ithaca GIS Program, Buildings (BLDZONING), layer edited 2024-09-26. https://www.arcgis.com/home/item.html?id=2b33b7e3c6614c98add6b549f4243628",
+      "Data contained in this product was originally produced by the GIS Program, City of Ithaca, NY. The originator does not warrant the accuracy or completeness of the information portrayed by the data."
+    ],
+    "attributes": [],
+    "tileSize": 500,
+    "zoning": {
+      "file": "buildings.geojson",
+      "field": "BLDZONING",
+      "sha256": "dc55c9c55351a69b21f522b8aba23e9799d994ba285854fe399001a626141404"
+    },
+    "ubid": {
+      "file": "IthacaFootprintData.geojson",
+      "idField": "ID_ESL",
+      "sha256": "6d563ef3b617634127874eee561adcb7f64af2dce35b9ed3748cc084a5b8a4ed"
+    }
+  },
+  "settings": {
+    "tolerance": 0.22,
+    "simplify": 0.18,
+    "minTreeHeight": 3,
+    "defaultHeight": 6,
+    "ignoreClasses": false,
+    "minCrownPoints": 8
+  },
+  "buildings": 8050,
+  "trees": 259903,
+  "skipped": [
+    {
+      "id": "6620",
+      "reason": "Footprint below 1 m\u00B2"
+    },
+    {
+      "id": "3540/2",
+      "reason": "Footprint below 1 m\u00B2"
+    },
+    {
+      "id": "5922/2",
+      "reason": "Footprint below 1 m\u00B2"
+    },
+    {
+      "id": "5769",
+      "reason": "Footprint below 1 m\u00B2"
+    },
+    {
+      "id": "5833/2",
+      "reason": "Footprint below 1 m\u00B2"
+    },
+    {
+      "id": "7998",
+      "reason": "Footprint below 1 m\u00B2"
+    }
+  ],
+  "outsideIds": [
+    "5998",
+    "6097",
+    "7955",
+    "7957"
+  ],
+  "tiles": [
+    {
+      "file": "buildings/374000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4699000,
+      "count": 2,
+      "bounds": [
+        374497.392,
+        4699285.177,
+        190.011,
+        374500.926,
+        4699294.067,
+        192.548
+      ],
+      "bytes": 1035,
+      "sha256": "1c1ea2240322764a48dece21ade9cf4c6f6e88adf7866d0a905d6cb50ea66df5"
+    },
+    {
+      "file": "buildings/374000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4699500,
+      "count": 9,
+      "bounds": [
+        374481.71,
+        4699716.07,
+        220.274,
+        374509.6,
+        4699999.197,
+        249.737
+      ],
+      "bytes": 5172,
+      "sha256": "c7db27b08ba68cb5edfbf0334cbd81f34dc177f8aff2f395e61a26ee214a0d5a"
+    },
+    {
+      "file": "buildings/374000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4700000,
+      "count": 18,
+      "bounds": [
+        374469.208,
+        4700010.216,
+        234.045,
+        374507.992,
+        4700506.493,
+        254.517
+      ],
+      "bytes": 9637,
+      "sha256": "f7fca6384545489853c2a52ea3d7814add5284b7c1f5ee4641172c3942c2ad8e"
+    },
+    {
+      "file": "buildings/374000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4700500,
+      "count": 11,
+      "bounds": [
+        374459.438,
+        4700535.567,
+        245.76,
+        374503.832,
+        4700952.113,
+        259.516
+      ],
+      "bytes": 6874,
+      "sha256": "3af6c87efcdf7440cfacb697079374efeffcf5d203da9f93f26d11cd35038f49"
+    },
+    {
+      "file": "buildings/374000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4701000,
+      "count": 8,
+      "bounds": [
+        374455.891,
+        4701253.452,
+        234.414,
+        374508.994,
+        4701497.267,
+        252.8
+      ],
+      "bytes": 5572,
+      "sha256": "f94de2cd0a629cbf0c65906dd5a13b929b3cb5031e6f9279b666860d535e761b"
+    },
+    {
+      "file": "buildings/374000_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374000,
+      "north": 4701500,
+      "count": 2,
+      "bounds": [
+        374454.605,
+        4701513.281,
+        232.511,
+        374492.843,
+        4701603.864,
+        242.001
+      ],
+      "bytes": 1947,
+      "sha256": "a8edf07b39418d79b50887885526b298c57bf7a844f2bf695a83aeacc10b905f"
+    },
+    {
+      "file": "buildings/374500_4697000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4697000,
+      "count": 9,
+      "bounds": [
+        374736.652,
+        4697343.169,
+        123.039,
+        375024.991,
+        4697509.852,
+        132.71
+      ],
+      "bytes": 4568,
+      "sha256": "617fcd37c5e7e9fe8ed9fe9362f44be4bbf81d208569bfbd1c7e842d5292fe87"
+    },
+    {
+      "file": "buildings/374500_4697500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4697500,
+      "count": 6,
+      "bounds": [
+        374565.25,
+        4697447.863,
+        119.876,
+        375011.489,
+        4697970.125,
+        129.979
+      ],
+      "bytes": 2864,
+      "sha256": "76cde94a443a38ad1c60bb0bc04f0c5d83b07775aa45311dab8a2e71fc8d1bb3"
+    },
+    {
+      "file": "buildings/374500_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4698000,
+      "count": 1,
+      "bounds": [
+        374984.408,
+        4697982.357,
+        119.522,
+        374996.598,
+        4698019.502,
+        125.757
+      ],
+      "bytes": 811,
+      "sha256": "08caddc48ad0595d4efeb0e5f21cc544cbb03c7dfe861bf98f64c58fb8e74834"
+    },
+    {
+      "file": "buildings/374500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4698500,
+      "count": 44,
+      "bounds": [
+        374528.125,
+        4698631.632,
+        118.333,
+        374977.167,
+        4699002.378,
+        153.466
+      ],
+      "bytes": 17288,
+      "sha256": "1bcc322452d68d31c7e2491e5a37d2c38e6b49de24e58782a2e4aee8d806a4be"
+    },
+    {
+      "file": "buildings/374500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4699000,
+      "count": 94,
+      "bounds": [
+        374495.8,
+        4699004.967,
+        118.244,
+        375006.506,
+        4699503.52,
+        211.265
+      ],
+      "bytes": 41392,
+      "sha256": "1e0d486a696f9bd7133832c0e4acc043f7210986831f4f0c379feb6409765689"
+    },
+    {
+      "file": "buildings/374500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4699500,
+      "count": 145,
+      "bounds": [
+        374494.264,
+        4699497.256,
+        162.541,
+        375000.174,
+        4700008.49,
+        232.184
+      ],
+      "bytes": 63724,
+      "sha256": "e8fbc774ab811fcefca21998abfa65f0459fd2953857596472e3c90f25a4ac25"
+    },
+    {
+      "file": "buildings/374500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4700000,
+      "count": 64,
+      "bounds": [
+        374533.815,
+        4699997.36,
+        185.85,
+        375004.964,
+        4700482.544,
+        247.157
+      ],
+      "bytes": 32008,
+      "sha256": "2b0841c38bdba87f304cefba136e82c1225e0361de92de9f627b574ae7d9f39e"
+    },
+    {
+      "file": "buildings/374500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4700500,
+      "count": 51,
+      "bounds": [
+        374504.302,
+        4700525.522,
+        190.877,
+        375006,
+        4700990.28,
+        254.126
+      ],
+      "bytes": 27478,
+      "sha256": "30d53afb99b1ed4b7c63192d64f412a78ea1ddbc6c6b78914b9a15c257304a8a"
+    },
+    {
+      "file": "buildings/374500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4701000,
+      "count": 100,
+      "bounds": [
+        374503.745,
+        4700992.116,
+        179.741,
+        375009.593,
+        4701479.487,
+        251.081
+      ],
+      "bytes": 51729,
+      "sha256": "443153040a51fa23391296494b3f966060153960b7a7f33acde25fcdfe8300ec"
+    },
+    {
+      "file": "buildings/374500_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4701500,
+      "count": 7,
+      "bounds": [
+        374506.828,
+        4701492.405,
+        222.349,
+        374603.912,
+        4701639.986,
+        252.644
+      ],
+      "bytes": 4152,
+      "sha256": "37551e2fa69ddebd585ed7f7740a6fe29dba5bc5a787f7ca9d2bbec48c7a5a21"
+    },
+    {
+      "file": "buildings/374500_4702000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 374500,
+      "north": 4702000,
+      "count": 4,
+      "bounds": [
+        374699.581,
+        4702198.603,
+        116.922,
+        374823.781,
+        4702480.434,
+        126.047
+      ],
+      "bytes": 1988,
+      "sha256": "2d81e691fc50cc59d21f02e9720309fa63d7adef2940f4cc5a88a963af1d1358"
+    },
+    {
+      "file": "buildings/375000_4697000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4697000,
+      "count": 5,
+      "bounds": [
+        375018.834,
+        4697393.487,
+        129.381,
+        375138.025,
+        4697500.135,
+        145.359
+      ],
+      "bytes": 3040,
+      "sha256": "45d2e19370406e09a9da9a434813ec65aeb97dcb3ad871326ecbd41dfc92ec7a"
+    },
+    {
+      "file": "buildings/375000_4697500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4697500,
+      "count": 67,
+      "bounds": [
+        375010.463,
+        4697497.789,
+        118.939,
+        375491.495,
+        4697981.703,
+        142.04
+      ],
+      "bytes": 30073,
+      "sha256": "4a952d9a660eee536724e7679a239597f7095061f0ddb429625216fd319ec441"
+    },
+    {
+      "file": "buildings/375000_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4698000,
+      "count": 15,
+      "bounds": [
+        374996.527,
+        4697972.031,
+        118.949,
+        375519.923,
+        4698452.955,
+        130.618
+      ],
+      "bytes": 7785,
+      "sha256": "6f4d6ad3dd4a4619bf2e5c96ffa28964303d0533790553f62edb0842c6a3268f"
+    },
+    {
+      "file": "buildings/375000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4698500,
+      "count": 54,
+      "bounds": [
+        375205.241,
+        4698515.186,
+        118.981,
+        375512.61,
+        4699000.637,
+        134.218
+      ],
+      "bytes": 18542,
+      "sha256": "a2cdff704b980b16d3c4c6f958032cc947429b5b0174a5e1b75f2eb8ecc49347"
+    },
+    {
+      "file": "buildings/375000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4699000,
+      "count": 114,
+      "bounds": [
+        374996.924,
+        4698995.551,
+        117.768,
+        375506.76,
+        4699506.226,
+        167.817
+      ],
+      "bytes": 43240,
+      "sha256": "10111d35f0e2f8185a80400fb32b36907bd050d740383de6bca930bcad0890c9"
+    },
+    {
+      "file": "buildings/375000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4699500,
+      "count": 86,
+      "bounds": [
+        374997.844,
+        4699497.264,
+        117.692,
+        375527.495,
+        4699998.565,
+        175.702
+      ],
+      "bytes": 42152,
+      "sha256": "4e088d52f19a54c93d4e305aaeae69fd2dc4454b1ba81552366e3cc2535cc374"
+    },
+    {
+      "file": "buildings/375000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4700000,
+      "count": 112,
+      "bounds": [
+        375024.033,
+        4700000.965,
+        117.869,
+        375480.721,
+        4700503.008,
+        191.474
+      ],
+      "bytes": 50516,
+      "sha256": "92c7886e68a043183164ef33914f55176b9d2b66ff6512a1b7929b72f5eb9ebd"
+    },
+    {
+      "file": "buildings/375000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4700500,
+      "count": 82,
+      "bounds": [
+        374994.899,
+        4700495.856,
+        117.845,
+        375485.653,
+        4700989.443,
+        214.984
+      ],
+      "bytes": 40914,
+      "sha256": "82bf9066f74a7483d87a4466a8aecce229b6478f526bdcdc2cc6afd9ba7a354e"
+    },
+    {
+      "file": "buildings/375000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4701000,
+      "count": 11,
+      "bounds": [
+        375004.628,
+        4701033.578,
+        117.141,
+        375500.223,
+        4701502.074,
+        196.466
+      ],
+      "bytes": 6391,
+      "sha256": "341d66a05293bb4d64c37336f85233e9d7a06c923d49aaeb5e1c2e3626751945"
+    },
+    {
+      "file": "buildings/375000_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375000,
+      "north": 4701500,
+      "count": 5,
+      "bounds": [
+        375174.02,
+        4701510.87,
+        117.568,
+        375495.031,
+        4701699.283,
+        124.314
+      ],
+      "bytes": 2235,
+      "sha256": "8d81a528bae4dfa6e8146f39ede18d6089ff95d0a43f893d5d5017ec77cbd75b"
+    },
+    {
+      "file": "buildings/375500_4697500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4697500,
+      "count": 18,
+      "bounds": [
+        375493.9,
+        4697820.015,
+        119.822,
+        375647.65,
+        4698004.876,
+        136.849
+      ],
+      "bytes": 9172,
+      "sha256": "9f1327721294034270ebd66cec2852e37f930a017aae55f4f1903cfc318b56c6"
+    },
+    {
+      "file": "buildings/375500_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4698000,
+      "count": 81,
+      "bounds": [
+        375491.689,
+        4697993.11,
+        117.386,
+        376016.18,
+        4698504.736,
+        151.804
+      ],
+      "bytes": 36421,
+      "sha256": "b7d9d4abf06a64232aeb5e97c86a62ed3555749ad5fa2125960f25eaf5175052"
+    },
+    {
+      "file": "buildings/375500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4698500,
+      "count": 53,
+      "bounds": [
+        375497.684,
+        4698503.134,
+        117.381,
+        376012.665,
+        4699005.111,
+        135.178
+      ],
+      "bytes": 21607,
+      "sha256": "86d46150b6c9e42948ad08384ad53ba9eaeae30b4676bd8aeab11f06d426ec69"
+    },
+    {
+      "file": "buildings/375500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4699000,
+      "count": 136,
+      "bounds": [
+        375493.535,
+        4698994.708,
+        117.491,
+        376008.08,
+        4699534.198,
+        129.227
+      ],
+      "bytes": 50679,
+      "sha256": "cdcf3192d437d4c7383abf0d75483204e64b18403545ab8f1b28cbc8ca5abcbf"
+    },
+    {
+      "file": "buildings/375500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4699500,
+      "count": 176,
+      "bounds": [
+        375492.083,
+        4699506.126,
+        117.302,
+        376015.184,
+        4700049.968,
+        137.217
+      ],
+      "bytes": 85721,
+      "sha256": "4faa6346da3d312e5bd4531a3b87fc60eaabd970f1c6804605eb7303bab35f0d"
+    },
+    {
+      "file": "buildings/375500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4700000,
+      "count": 50,
+      "bounds": [
+        375564.51,
+        4699999.952,
+        116.944,
+        376004.411,
+        4700524.915,
+        130.611
+      ],
+      "bytes": 22911,
+      "sha256": "0e60c34bfe2b418798a9302210774541abec8b7a4d91fa0b58697cc8dbd90160"
+    },
+    {
+      "file": "buildings/375500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4700500,
+      "count": 34,
+      "bounds": [
+        375496.909,
+        4700508.147,
+        117.497,
+        375979.667,
+        4700996.928,
+        129.087
+      ],
+      "bytes": 11074,
+      "sha256": "3c0be8fac6f840df442eeab504c544b9c12649b8a147f5eadc697ba885740d42"
+    },
+    {
+      "file": "buildings/375500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4701000,
+      "count": 7,
+      "bounds": [
+        375501.521,
+        4701079.908,
+        117.299,
+        375923.403,
+        4701413.158,
+        126.418
+      ],
+      "bytes": 3105,
+      "sha256": "248398eb9de34d36bf2bb71ec6ddf14a3381d8be65e3ad530b779d660b6ea264"
+    },
+    {
+      "file": "buildings/375500_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4701500,
+      "count": 4,
+      "bounds": [
+        375617.518,
+        4701637.376,
+        116.827,
+        375978.049,
+        4701993.284,
+        129.319
+      ],
+      "bytes": 2694,
+      "sha256": "eea524543fb058b16d24feba734cab7cbdfb28cce848ecba5089f816a9f84e3b"
+    },
+    {
+      "file": "buildings/375500_4702000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 375500,
+      "north": 4702000,
+      "count": 1,
+      "bounds": [
+        375499.271,
+        4702245.327,
+        117.167,
+        375501.219,
+        4702247.249,
+        123.168
+      ],
+      "bytes": 1601,
+      "sha256": "7d753efd7d44574ac79e5b639ef8d08bef3e1b02e2400d493c367a4748561eab"
+    },
+    {
+      "file": "buildings/376000_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4698000,
+      "count": 34,
+      "bounds": [
+        376000.29,
+        4698218.612,
+        117.687,
+        376278.587,
+        4698505.971,
+        147.135
+      ],
+      "bytes": 21229,
+      "sha256": "a23d31fd76e96a5581a8b6a7d32c162caa240582b78e63c2a943f9b8934f0a0d"
+    },
+    {
+      "file": "buildings/376000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4698500,
+      "count": 190,
+      "bounds": [
+        375990.683,
+        4698495.351,
+        117.173,
+        376494.672,
+        4699014.832,
+        158.933
+      ],
+      "bytes": 90933,
+      "sha256": "b1ddfdcb0d9dbac485efb3d6153cf75eb801139780139dd9638f8d91173db13a"
+    },
+    {
+      "file": "buildings/376000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4699000,
+      "count": 365,
+      "bounds": [
+        375966.324,
+        4698994.192,
+        117.761,
+        376488.495,
+        4699502.932,
+        141.556
+      ],
+      "bytes": 185308,
+      "sha256": "9b302425e732f2a300f5922a699780c11ac39843ed4473d461e91737b1a4894a"
+    },
+    {
+      "file": "buildings/376000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4699500,
+      "count": 345,
+      "bounds": [
+        375999.32,
+        4699491.195,
+        117.892,
+        376504.714,
+        4699988.935,
+        144.269
+      ],
+      "bytes": 183925,
+      "sha256": "e06b63c70dad1dac63fba2e560c25dbc5fda35b84a925d2e329c20cfa496c6c3"
+    },
+    {
+      "file": "buildings/376000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4700000,
+      "count": 400,
+      "bounds": [
+        375996.049,
+        4700004.413,
+        117.549,
+        376507.935,
+        4700527.241,
+        139.964
+      ],
+      "bytes": 195006,
+      "sha256": "92813f11e5efe5cbf3c21f8cba620636496a1a8532eeadec23bde47be67d86e0"
+    },
+    {
+      "file": "buildings/376000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4700500,
+      "count": 169,
+      "bounds": [
+        375954.959,
+        4700484.347,
+        117.343,
+        376508.719,
+        4701005.09,
+        141.133
+      ],
+      "bytes": 81313,
+      "sha256": "0a3ced2ce8547b3fba930fc2bf042f51d8cb43bd7ac1af55b0dd857f8d9a990e"
+    },
+    {
+      "file": "buildings/376000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4701000,
+      "count": 24,
+      "bounds": [
+        376104.292,
+        4700993.555,
+        117.296,
+        376508.666,
+        4701357.966,
+        130.291
+      ],
+      "bytes": 11815,
+      "sha256": "e9e73462731bdc4f123f5b1e3398dbce76568ef2a41e2280b6e7339bd647627d"
+    },
+    {
+      "file": "buildings/376000_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4701500,
+      "count": 8,
+      "bounds": [
+        376047.133,
+        4701500.711,
+        117.382,
+        376399.183,
+        4701928.081,
+        128.639
+      ],
+      "bytes": 2754,
+      "sha256": "35ad1a2dbdc683d42b102b72b8702745f2443715ee64c0e9e7aef664d71f3948"
+    },
+    {
+      "file": "buildings/376000_4702000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376000,
+      "north": 4702000,
+      "count": 7,
+      "bounds": [
+        376248.408,
+        4702054.183,
+        117.306,
+        376454.746,
+        4702203.742,
+        142.567
+      ],
+      "bytes": 3410,
+      "sha256": "cf663e2dc0b3d653024954df4ed2c8025498257fe2e5deeeaeef4cae21cce030"
+    },
+    {
+      "file": "buildings/376500_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4698000,
+      "count": 4,
+      "bounds": [
+        376883.359,
+        4698352.776,
+        236.574,
+        377015.816,
+        4698519.445,
+        256.856
+      ],
+      "bytes": 2916,
+      "sha256": "df027bd13e3c628ca799682900961cff73667dae98c5de0a8a7f5f1e059632fd"
+    },
+    {
+      "file": "buildings/376500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4698500,
+      "count": 93,
+      "bounds": [
+        376503.984,
+        4698480.541,
+        119.606,
+        377005.075,
+        4699039.124,
+        240.7
+      ],
+      "bytes": 47363,
+      "sha256": "c1ffa9eddb62287ef5400743ab254276f111eb2e5737b5f15cc7129ab0415f76"
+    },
+    {
+      "file": "buildings/376500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4699000,
+      "count": 295,
+      "bounds": [
+        376503.488,
+        4698998.788,
+        119.718,
+        377014.889,
+        4699505.49,
+        186.828
+      ],
+      "bytes": 157599,
+      "sha256": "b85c1ac9226b8380e8caef42d2ac5e355072fac18eae2492319a65b255f7c7ed"
+    },
+    {
+      "file": "buildings/376500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4699500,
+      "count": 235,
+      "bounds": [
+        376495.603,
+        4699478.935,
+        120.954,
+        377004.852,
+        4700001.958,
+        171.376
+      ],
+      "bytes": 127817,
+      "sha256": "18ab13e293c64a11d57835312aaa233954082ed2dcbd105149a22ac427593962"
+    },
+    {
+      "file": "buildings/376500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4700000,
+      "count": 465,
+      "bounds": [
+        376489.377,
+        4700013.556,
+        119.008,
+        377008.128,
+        4700506.005,
+        149.066
+      ],
+      "bytes": 244763,
+      "sha256": "9ddb40b5dcd97aa6456f1a8e12641ea15417ea54edde72b900e4f34dd8d02920"
+    },
+    {
+      "file": "buildings/376500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4700500,
+      "count": 583,
+      "bounds": [
+        376491.116,
+        4700492.756,
+        117.712,
+        377004.236,
+        4701006.201,
+        143.162
+      ],
+      "bytes": 277851,
+      "sha256": "9f2050b92e19cbc8ccae55b5382170f8190d0bf9916d2993968d544f4fae128b"
+    },
+    {
+      "file": "buildings/376500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4701000,
+      "count": 258,
+      "bounds": [
+        376500.018,
+        4700993.576,
+        117.673,
+        377003.169,
+        4701531.377,
+        141.15
+      ],
+      "bytes": 123814,
+      "sha256": "62b11fb9e9bf35767623a89ce7c0986f6121857a938c12daa47c2c68a1515a5f"
+    },
+    {
+      "file": "buildings/376500_4702000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 376500,
+      "north": 4702000,
+      "count": 7,
+      "bounds": [
+        376598.373,
+        4702215.796,
+        117.559,
+        376712.231,
+        4702358.718,
+        130.286
+      ],
+      "bytes": 2870,
+      "sha256": "66f9786fdcac668eac7fa76c97d0a9b27a738c74931f4255e625f63cb97fe524"
+    },
+    {
+      "file": "buildings/377000_4698000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4698000,
+      "count": 10,
+      "bounds": [
+        377000.244,
+        4698404.146,
+        240.039,
+        377126.195,
+        4698508.225,
+        251.579
+      ],
+      "bytes": 5569,
+      "sha256": "a363dc61c6d0c57cc6bcc4f77441f1560eedcb931b02c178be4212fceb8f61aa"
+    },
+    {
+      "file": "buildings/377000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4698500,
+      "count": 193,
+      "bounds": [
+        376996.007,
+        4698497.384,
+        190.386,
+        377501.281,
+        4699003.885,
+        248.579
+      ],
+      "bytes": 85318,
+      "sha256": "73ddf62bfcc3b8fff3b4f27b2d1eb1c130a08640f530032487daf07f514d343c"
+    },
+    {
+      "file": "buildings/377000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4699000,
+      "count": 270,
+      "bounds": [
+        376994.473,
+        4698989.806,
+        143.751,
+        377501.444,
+        4699507.121,
+        203.494
+      ],
+      "bytes": 149906,
+      "sha256": "7c94d20a8a3a1ab67759ef20251d0b65d5c431adbe19406c549dd214c03ffb21"
+    },
+    {
+      "file": "buildings/377000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4699500,
+      "count": 244,
+      "bounds": [
+        376994.097,
+        4699492.504,
+        124.437,
+        377509.483,
+        4700004.878,
+        194.812
+      ],
+      "bytes": 147072,
+      "sha256": "6884a16d3d1240456837b1073d9b5a86e7dcdc0c6d7ac2d62566f9eb04a95527"
+    },
+    {
+      "file": "buildings/377000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4700000,
+      "count": 196,
+      "bounds": [
+        376989.741,
+        4699994.168,
+        119.49,
+        377498.467,
+        4700504.146,
+        205.272
+      ],
+      "bytes": 101675,
+      "sha256": "8f835fdfaf64c42e3ba1f510959a81b8c0abd0996ad53ccfc0c4fd6c05d53c97"
+    },
+    {
+      "file": "buildings/377000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4700500,
+      "count": 186,
+      "bounds": [
+        376976.34,
+        4700495.663,
+        118.534,
+        377536.062,
+        4701006.36,
+        229.492
+      ],
+      "bytes": 103982,
+      "sha256": "6e8b0d17a15877d1dfbf9e116d62acf86b683931712332a16a8d145e1efc4c8e"
+    },
+    {
+      "file": "buildings/377000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377000,
+      "north": 4701000,
+      "count": 72,
+      "bounds": [
+        376979.626,
+        4700995.944,
+        121.297,
+        377519.636,
+        4701506.055,
+        233.065
+      ],
+      "bytes": 40681,
+      "sha256": "1a6c1cf5c40651a9f566bd4b987a94b933abef77a1c300d449f6fbb148dce72d"
+    },
+    {
+      "file": "buildings/377500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4698500,
+      "count": 34,
+      "bounds": [
+        377494.906,
+        4698706.068,
+        154.745,
+        377989.838,
+        4699009.48,
+        211.566
+      ],
+      "bytes": 16055,
+      "sha256": "5b598739e0c6ab9a3abec7c0404a01f59a16c31a7b4c02d37ec22da5668690f3"
+    },
+    {
+      "file": "buildings/377500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4699000,
+      "count": 140,
+      "bounds": [
+        377492.347,
+        4698996.439,
+        142.99,
+        378008.559,
+        4699506.108,
+        222.993
+      ],
+      "bytes": 85173,
+      "sha256": "ebe8a2d552e2dbd374203a1c9f4f03b4ac35de3f8cc95d41430841b4c85238b0"
+    },
+    {
+      "file": "buildings/377500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4699500,
+      "count": 332,
+      "bounds": [
+        377499.143,
+        4699489.824,
+        158.295,
+        378016.862,
+        4700003.03,
+        255.084
+      ],
+      "bytes": 190957,
+      "sha256": "0de01949ff8ed45f7b20936bc5565e821313d491a0ea1efdff9623d9c40e8a7d"
+    },
+    {
+      "file": "buildings/377500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4700000,
+      "count": 45,
+      "bounds": [
+        377459.829,
+        4699994.018,
+        181.556,
+        378008.852,
+        4700520.544,
+        265.634
+      ],
+      "bytes": 44752,
+      "sha256": "ac5eee0cb3577647e27865f36a781454d3d556599a366eb8032b74d1744a6c57"
+    },
+    {
+      "file": "buildings/377500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4700500,
+      "count": 33,
+      "bounds": [
+        377460.826,
+        4700484.672,
+        201.484,
+        378022.146,
+        4700994.691,
+        278.106
+      ],
+      "bytes": 30973,
+      "sha256": "582e9c291868caad71e99956161ee38cdb5c2693a2c2664f298bce085b03eaf1"
+    },
+    {
+      "file": "buildings/377500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4701000,
+      "count": 108,
+      "bounds": [
+        377493.123,
+        4701035.839,
+        196.888,
+        378001.32,
+        4701502.67,
+        260.954
+      ],
+      "bytes": 63463,
+      "sha256": "4f3f007c188233504cb22e2b4540c9fa3ad2735a04d0bb53babc2113f23563d9"
+    },
+    {
+      "file": "buildings/377500_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 377500,
+      "north": 4701500,
+      "count": 3,
+      "bounds": [
+        377607.606,
+        4701483.745,
+        227.722,
+        377930.272,
+        4701529.893,
+        255.414
+      ],
+      "bytes": 4761,
+      "sha256": "5b675245337609340650d011b725fda9203ba15f7bece9169034b106b1b184bc"
+    },
+    {
+      "file": "buildings/378000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4698500,
+      "count": 67,
+      "bounds": [
+        378020.34,
+        4698703.363,
+        183.757,
+        378504.561,
+        4699013.739,
+        237.106
+      ],
+      "bytes": 33930,
+      "sha256": "b41fe10b873ca96bb5963a391f8c756f33a3544e90529265efedd4474800cc14"
+    },
+    {
+      "file": "buildings/378000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4699000,
+      "count": 235,
+      "bounds": [
+        377994.926,
+        4698991.24,
+        186.616,
+        378503.968,
+        4699507.64,
+        258.402
+      ],
+      "bytes": 114805,
+      "sha256": "0e05d032065da7177f50eda90de89a40f47a06179e866ce5122ba922ec20fae0"
+    },
+    {
+      "file": "buildings/378000_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4699500,
+      "count": 260,
+      "bounds": [
+        378003.251,
+        4699493.718,
+        222.084,
+        378504.542,
+        4699951.157,
+        277.209
+      ],
+      "bytes": 129425,
+      "sha256": "d9baa4c92850a29b6e4b5ee6bb9fd6f78badc85c77e7c21fefaeb8c0ee66c33c"
+    },
+    {
+      "file": "buildings/378000_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4700000,
+      "count": 39,
+      "bounds": [
+        377986.322,
+        4700002.906,
+        232.638,
+        378541.253,
+        4700522.983,
+        292.016
+      ],
+      "bytes": 37437,
+      "sha256": "d3219236b968550569598ed1b35c6d4f8b421a4e2d7254c89a8fae94f18b309a"
+    },
+    {
+      "file": "buildings/378000_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4700500,
+      "count": 47,
+      "bounds": [
+        377978.759,
+        4700494.702,
+        242.93,
+        378481.139,
+        4700991.971,
+        300.885
+      ],
+      "bytes": 37564,
+      "sha256": "e779548a888c4d9430b74d4095e6d3dcc7a6056993d3ec1a97ece4e8f7fa01d3"
+    },
+    {
+      "file": "buildings/378000_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4701000,
+      "count": 86,
+      "bounds": [
+        377993.197,
+        4700992.429,
+        239.545,
+        378524.94,
+        4701520.562,
+        293.624
+      ],
+      "bytes": 60697,
+      "sha256": "b8ed004e0ecf51cd0c08b9c6cfaf1d3f16b5c964751188ee65731226a69e6a13"
+    },
+    {
+      "file": "buildings/378000_4701500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378000,
+      "north": 4701500,
+      "count": 2,
+      "bounds": [
+        378096.812,
+        4701507.805,
+        254.326,
+        378179.435,
+        4701547.458,
+        265.895
+      ],
+      "bytes": 2837,
+      "sha256": "c6f59cba773578661797d54953f2113a3b28a9d93ca2991ec2db9f7bb2449771"
+    },
+    {
+      "file": "buildings/378500_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4698500,
+      "count": 85,
+      "bounds": [
+        378493.246,
+        4698715.613,
+        217.994,
+        379006.486,
+        4699002.005,
+        267.103
+      ],
+      "bytes": 42286,
+      "sha256": "d01ff3da34cbc24ded114fb38f117a5e7fada402b013b3e11be131987fa014b4"
+    },
+    {
+      "file": "buildings/378500_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4699000,
+      "count": 77,
+      "bounds": [
+        378496.512,
+        4699003.831,
+        235.034,
+        378745.758,
+        4699497.269,
+        268.71
+      ],
+      "bytes": 36621,
+      "sha256": "d29925b653544cbb6154b6c478aea692c6938c614dda008f1cb604358fae2395"
+    },
+    {
+      "file": "buildings/378500_4699500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4699500,
+      "count": 83,
+      "bounds": [
+        378495.643,
+        4699498.611,
+        249.163,
+        378958.339,
+        4700036.211,
+        287.756
+      ],
+      "bytes": 37513,
+      "sha256": "bce852b49d0ef2496e70ec3e268135301a00e0672689508f80f8ddde4e1c55f2"
+    },
+    {
+      "file": "buildings/378500_4700000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4700000,
+      "count": 7,
+      "bounds": [
+        378502.608,
+        4699998.938,
+        253.439,
+        378704.483,
+        4700363.831,
+        283.004
+      ],
+      "bytes": 5709,
+      "sha256": "99675f4aadec59eb1100d6d2fb14f14da142a317f30e8d19c4aeb3c3413a8216"
+    },
+    {
+      "file": "buildings/378500_4700500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4700500,
+      "count": 9,
+      "bounds": [
+        378471.618,
+        4700537.149,
+        266.371,
+        378724.847,
+        4700742.064,
+        313.639
+      ],
+      "bytes": 8877,
+      "sha256": "118222c61578659706ef1a50871f5f3db5ce3b7dddf9068dd325cea336b8c8fd"
+    },
+    {
+      "file": "buildings/378500_4701000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 378500,
+      "north": 4701000,
+      "count": 14,
+      "bounds": [
+        378475.79,
+        4701108.055,
+        259.829,
+        378710.135,
+        4701519.126,
+        301.014
+      ],
+      "bytes": 25768,
+      "sha256": "d54dca8f151ab45294acd056dce1eb0c5b7d2704bbe5a8f50a8339d4c95ddb2e"
+    },
+    {
+      "file": "buildings/379000_4698500.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 379000,
+      "north": 4698500,
+      "count": 4,
+      "bounds": [
+        378994.77,
+        4698931.417,
+        261.879,
+        379067.082,
+        4699000.153,
+        270.453
+      ],
+      "bytes": 2782,
+      "sha256": "580ae0eb566eca16853975bcada3b453631e816951bc6c685f6f1c5a29e9111b"
+    },
+    {
+      "file": "buildings/379000_4699000.city.jsonl.gz",
+      "layer": "buildings",
+      "east": 379000,
+      "north": 4699000,
+      "count": 1,
+      "bounds": [
+        379015.609,
+        4699008.334,
+        262.481,
+        379018.939,
+        4699012.223,
+        265.396
+      ],
+      "bytes": 805,
+      "sha256": "6056a391be047c3dd951e2079580902a7965e1062b0de0cad5d9080a0cfaebcb"
+    },
+    {
+      "file": "vegetation/373500_4696500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4696500,
+      "count": 1336,
+      "bounds": [
+        373497.345,
+        4696498.01,
+        121.145,
+        374005.053,
+        4697004.34,
+        161.786
+      ],
+      "bytes": 183300,
+      "sha256": "0b83214b63c5d45a078965d65a38e7af8d0bfa4af38b9df907749b91dc26c6e6"
+    },
+    {
+      "file": "vegetation/373500_4697000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4697000,
+      "count": 1469,
+      "bounds": [
+        373498.319,
+        4696998.424,
+        122.051,
+        374004.737,
+        4697504.022,
+        167.27
+      ],
+      "bytes": 204021,
+      "sha256": "ea227c2c377bc931fa57e9a0f6c8ddddd4b8d466b0085be4689b7df3a83164fb"
+    },
+    {
+      "file": "vegetation/373500_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4697500,
+      "count": 1857,
+      "bounds": [
+        373497.247,
+        4697493.74,
+        123.373,
+        374007.144,
+        4698007.399,
+        200.431
+      ],
+      "bytes": 256325,
+      "sha256": "f42015aec1da5c6bda50f65de74fb112b0a4548fc5616762fff0271822ca67bd"
+    },
+    {
+      "file": "vegetation/373500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4698000,
+      "count": 2932,
+      "bounds": [
+        373496.954,
+        4697996.043,
+        140.767,
+        374003.974,
+        4698505.557,
+        239.37
+      ],
+      "bytes": 410233,
+      "sha256": "90e02e2c25d130d3bda7ea56859322d9eea34a3f073319f9dd49ec91a7633195"
+    },
+    {
+      "file": "vegetation/373500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4698500,
+      "count": 3198,
+      "bounds": [
+        373496.093,
+        4698495.194,
+        157.865,
+        374004.548,
+        4699005.448,
+        286.85
+      ],
+      "bytes": 455046,
+      "sha256": "1394faef77990a67cf19f5e5aff3594c172fb1d85b9674598c6b3545056cf60a"
+    },
+    {
+      "file": "vegetation/373500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4699000,
+      "count": 2654,
+      "bounds": [
+        373496.03,
+        4698994.847,
+        209.313,
+        374005.12,
+        4699505.27,
+        330.164
+      ],
+      "bytes": 370689,
+      "sha256": "53d494365676b34b9cc2e2e9014c55c807e8d878f308d8e3c66d748f0f45207a"
+    },
+    {
+      "file": "vegetation/373500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4699500,
+      "count": 2263,
+      "bounds": [
+        373497.216,
+        4699493.324,
+        253.082,
+        374003.742,
+        4700004.809,
+        339.308
+      ],
+      "bytes": 312396,
+      "sha256": "aaa6593ee5f41da73b1f07f3c7c96a15464aba5d653eb9906d4a88958427361d"
+    },
+    {
+      "file": "vegetation/373500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4700000,
+      "count": 1161,
+      "bounds": [
+        373498.274,
+        4699996.549,
+        280.178,
+        374002.448,
+        4700501.058,
+        336.02
+      ],
+      "bytes": 157739,
+      "sha256": "ae7fb4398678b82df52f9fab4c932ff129c37bed7ac1d45bcc469034922ac73b"
+    },
+    {
+      "file": "vegetation/373500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4700500,
+      "count": 976,
+      "bounds": [
+        373498.651,
+        4700495.931,
+        278.058,
+        374003.35,
+        4701003.508,
+        342.19
+      ],
+      "bytes": 133649,
+      "sha256": "45254b14664e6bb108a026d39a6dbc34c711cd634ac433644ff7afdf84a7dce1"
+    },
+    {
+      "file": "vegetation/373500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4701000,
+      "count": 1549,
+      "bounds": [
+        373496.82,
+        4700997.315,
+        269.232,
+        374002.941,
+        4701502.805,
+        336.408
+      ],
+      "bytes": 212871,
+      "sha256": "0b81889abac9d305cdf785217c0b2e06166c41893cacf9b31a8da282c638d3e8"
+    },
+    {
+      "file": "vegetation/373500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4701500,
+      "count": 1256,
+      "bounds": [
+        373496.695,
+        4701497.627,
+        258.488,
+        374000.461,
+        4702004.205,
+        332.445
+      ],
+      "bytes": 181727,
+      "sha256": "2d5da7aec04dad92b7833916cdc4c41677a6e95a2ee5ec693b9cb590a1b39d51"
+    },
+    {
+      "file": "vegetation/373500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 373500,
+      "north": 4702000,
+      "count": 2456,
+      "bounds": [
+        373497.371,
+        4701997.532,
+        236.983,
+        374005.517,
+        4702503.204,
+        313.723
+      ],
+      "bytes": 334392,
+      "sha256": "e5895e32b58b11210e4f063fc4bd00ca439d640d1104356166512b75b5bbde61"
+    },
+    {
+      "file": "vegetation/374000_4696500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4696500,
+      "count": 1970,
+      "bounds": [
+        373997.561,
+        4696497.509,
+        120.654,
+        374506.016,
+        4697005.731,
+        244.233
+      ],
+      "bytes": 272096,
+      "sha256": "d9cba200a7b0809488a8fc1409db98cad692e0248893670a76e253cddda93c62"
+    },
+    {
+      "file": "vegetation/374000_4697000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4697000,
+      "count": 1922,
+      "bounds": [
+        373994.288,
+        4696992.049,
+        119.072,
+        374505.479,
+        4697504.937,
+        162.227
+      ],
+      "bytes": 264507,
+      "sha256": "3868dffa76c29e81d3b627a194ada2b601e9ede5927c6b0c03f25420022b9a3f"
+    },
+    {
+      "file": "vegetation/374000_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4697500,
+      "count": 1893,
+      "bounds": [
+        373995.747,
+        4697494.466,
+        118.189,
+        374505.063,
+        4698004.744,
+        175.33
+      ],
+      "bytes": 264328,
+      "sha256": "75d40b296fb5f0420c0033c55a48e7db27af60e924b3b508e9fd57b897ddf2b4"
+    },
+    {
+      "file": "vegetation/374000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4698000,
+      "count": 1942,
+      "bounds": [
+        373993.214,
+        4697995.836,
+        123.216,
+        374503.887,
+        4698505.393,
+        194.36
+      ],
+      "bytes": 275579,
+      "sha256": "90bd3c2edd02fff68540de9a8abf745d2c2f4685328d5712885d5f5fe3794176"
+    },
+    {
+      "file": "vegetation/374000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4698500,
+      "count": 3013,
+      "bounds": [
+        373995.3,
+        4698494.358,
+        127.848,
+        374503.648,
+        4699005.196,
+        233.819
+      ],
+      "bytes": 428592,
+      "sha256": "93313f6783358aec070764db79d08bc69e86423ad710e551964612d1e394a95e"
+    },
+    {
+      "file": "vegetation/374000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4699000,
+      "count": 2851,
+      "bounds": [
+        373994.632,
+        4698992.587,
+        170.001,
+        374503.69,
+        4699504.234,
+        260.381
+      ],
+      "bytes": 392459,
+      "sha256": "f1339f71ce72b37b42bd20e38012a9a5f323e65fde3ea683e2ad7ac607643a17"
+    },
+    {
+      "file": "vegetation/374000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4699500,
+      "count": 2743,
+      "bounds": [
+        373996.971,
+        4699497.305,
+        209.456,
+        374503.225,
+        4700003.272,
+        297.853
+      ],
+      "bytes": 369461,
+      "sha256": "3a8570390bdf8d6180d857f2f9a8d7f6b5e8f8a16cbcd9bce94963fbc083b310"
+    },
+    {
+      "file": "vegetation/374000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4700000,
+      "count": 1529,
+      "bounds": [
+        373997.137,
+        4699996.255,
+        231.823,
+        374504.127,
+        4700503.702,
+        303.074
+      ],
+      "bytes": 208949,
+      "sha256": "69e4100265f99efd97cb472b0bb5b659921e38da89fb3aeea7d405a26b12e517"
+    },
+    {
+      "file": "vegetation/374000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4700500,
+      "count": 2116,
+      "bounds": [
+        373996.174,
+        4700495.227,
+        242.79,
+        374505.917,
+        4701006.968,
+        299.211
+      ],
+      "bytes": 290841,
+      "sha256": "bb9d5dbebb95e9cf559136ff7e4acfeb6c2a160023c7515a27d885c5313470f8"
+    },
+    {
+      "file": "vegetation/374000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4701000,
+      "count": 2090,
+      "bounds": [
+        373995.936,
+        4700995.302,
+        234.209,
+        374505.233,
+        4701505.998,
+        298.295
+      ],
+      "bytes": 287727,
+      "sha256": "b6a9f493f017c2c92e417a716b12684c8b076b732e96aa1cc5609cfdb6b7f5a0"
+    },
+    {
+      "file": "vegetation/374000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4701500,
+      "count": 851,
+      "bounds": [
+        373993.619,
+        4701496.653,
+        211.315,
+        374504.014,
+        4702002.77,
+        278.262
+      ],
+      "bytes": 119433,
+      "sha256": "c64e57f7090629d22bbe64a78851228fbf87a14f44acaeb7b94471307acedaaf"
+    },
+    {
+      "file": "vegetation/374000_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374000,
+      "north": 4702000,
+      "count": 2581,
+      "bounds": [
+        373996.379,
+        4701995.963,
+        167.624,
+        374505.965,
+        4702502.796,
+        273.325
+      ],
+      "bytes": 359641,
+      "sha256": "a8ad8a9946e0b45430a32a75a1ebb8651f24bf753db59fc8eeb7ca8e694cabfb"
+    },
+    {
+      "file": "vegetation/374500_4696500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4696500,
+      "count": 3695,
+      "bounds": [
+        374495.943,
+        4696497.576,
+        123.123,
+        375004.852,
+        4697006.72,
+        306.646
+      ],
+      "bytes": 518931,
+      "sha256": "f5afa3a6eed11cc874ffebef52f05169f9e82893dd7e4f611760129d056a02f4"
+    },
+    {
+      "file": "vegetation/374500_4697000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4697000,
+      "count": 2084,
+      "bounds": [
+        374494.655,
+        4696994.184,
+        120.861,
+        375005.829,
+        4697501.228,
+        219.788
+      ],
+      "bytes": 290095,
+      "sha256": "676899791ef65f2b001e15dae588343e02e343b01d6f8b7f8fe18030ed33dafb"
+    },
+    {
+      "file": "vegetation/374500_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4697500,
+      "count": 1719,
+      "bounds": [
+        374496.311,
+        4697497.299,
+        117.195,
+        375002.511,
+        4698003.02,
+        157.276
+      ],
+      "bytes": 236705,
+      "sha256": "267776e192c56b096ac32fb52b56a052c7878a7fa8a43a8fef35ee16637caa1c"
+    },
+    {
+      "file": "vegetation/374500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4698000,
+      "count": 1625,
+      "bounds": [
+        374497.777,
+        4697995.414,
+        117.154,
+        375004.457,
+        4698504.981,
+        155.587
+      ],
+      "bytes": 227992,
+      "sha256": "43a6d3ea43d886dc41dfe7d9be1734e3da3932aaa00ebbff3e966cbc2786669e"
+    },
+    {
+      "file": "vegetation/374500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4698500,
+      "count": 1803,
+      "bounds": [
+        374494.134,
+        4698496.485,
+        117.847,
+        375001.905,
+        4699003.331,
+        198.719
+      ],
+      "bytes": 254535,
+      "sha256": "550c1ad714be88c345cf77a5586caa2d3625262cc3804654df811bb05843a10d"
+    },
+    {
+      "file": "vegetation/374500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4699000,
+      "count": 2819,
+      "bounds": [
+        374497.004,
+        4698994.453,
+        118.024,
+        375005.564,
+        4699507.033,
+        232.736
+      ],
+      "bytes": 389117,
+      "sha256": "15b417111cb25f4a6eb21292e1b57d9833361f3b7c269afc5e385c77ec943d41"
+    },
+    {
+      "file": "vegetation/374500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4699500,
+      "count": 2142,
+      "bounds": [
+        374494.133,
+        4699495.88,
+        159.081,
+        375005.315,
+        4700005.094,
+        249.847
+      ],
+      "bytes": 298308,
+      "sha256": "6c6fdd4dda17c2698dc7419b66ab7c286233aa509a31017b2f7eb6dfd06f5502"
+    },
+    {
+      "file": "vegetation/374500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4700000,
+      "count": 2458,
+      "bounds": [
+        374494.733,
+        4699994.466,
+        183.908,
+        375004.854,
+        4700505.568,
+        269.107
+      ],
+      "bytes": 337523,
+      "sha256": "8eaab8c4ee5065e1a33f8dc58e030d0d23471f436dddd139203affc079294958"
+    },
+    {
+      "file": "vegetation/374500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4700500,
+      "count": 2760,
+      "bounds": [
+        374492.106,
+        4700494.377,
+        186.809,
+        375005.789,
+        4701007.193,
+        272.071
+      ],
+      "bytes": 382993,
+      "sha256": "b216f803fdbedd7d771aa885587ab74c6a3691c3f4bf5b75f53dfa383188d290"
+    },
+    {
+      "file": "vegetation/374500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4701000,
+      "count": 2282,
+      "bounds": [
+        374493.331,
+        4700996.582,
+        162.628,
+        375004.31,
+        4701503.695,
+        272.463
+      ],
+      "bytes": 314375,
+      "sha256": "ae20ca76bf2fe59225197d1eb5a813ebd6bd4558d2e4d0c9420f77ba2ef65b56"
+    },
+    {
+      "file": "vegetation/374500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4701500,
+      "count": 3159,
+      "bounds": [
+        374495.815,
+        4701496.347,
+        116.49,
+        375004.772,
+        4702006.878,
+        261.415
+      ],
+      "bytes": 436824,
+      "sha256": "824c757f6b0f978abd668e8c45daa33f3f53f29b61c7070c730b85167ff59c58"
+    },
+    {
+      "file": "vegetation/374500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 374500,
+      "north": 4702000,
+      "count": 2086,
+      "bounds": [
+        374495.402,
+        4701994.459,
+        116.496,
+        375003.003,
+        4702503.597,
+        221.984
+      ],
+      "bytes": 297315,
+      "sha256": "a5b12217ea7a5fe0a9f6780c8769ecd2866fc0b44a1fd583549bb44804941bd8"
+    },
+    {
+      "file": "vegetation/375000_4696500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4696500,
+      "count": 3244,
+      "bounds": [
+        374995.477,
+        4696497.072,
+        179.464,
+        375504.942,
+        4697006.351,
+        319.262
+      ],
+      "bytes": 464546,
+      "sha256": "498ea885b00466957d07a2fb25da9f8924a45aa00d7a876f2d649e3d20de1014"
+    },
+    {
+      "file": "vegetation/375000_4697000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4697000,
+      "count": 3149,
+      "bounds": [
+        374994.914,
+        4696993.768,
+        127.151,
+        375505.729,
+        4697505.691,
+        270.028
+      ],
+      "bytes": 450584,
+      "sha256": "98c42268d6e1a51cad1a19e965471849500db9b095ac40d338f0509113c6e918"
+    },
+    {
+      "file": "vegetation/375000_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4697500,
+      "count": 1916,
+      "bounds": [
+        374997.206,
+        4697493.203,
+        118.304,
+        375504.93,
+        4698002.728,
+        219.285
+      ],
+      "bytes": 262805,
+      "sha256": "23c322b3fe17bb331559c38d0aed725d072e92b948f29ccf688b336fadcebe40"
+    },
+    {
+      "file": "vegetation/375000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4698000,
+      "count": 1589,
+      "bounds": [
+        374993.806,
+        4697997.773,
+        117.485,
+        375501.526,
+        4698499.847,
+        156.843
+      ],
+      "bytes": 218626,
+      "sha256": "743c76ba3844eed7eaa075818baafcbbe1b2c50723f7a59d9dd70b91bbdd384e"
+    },
+    {
+      "file": "vegetation/375000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4698500,
+      "count": 1400,
+      "bounds": [
+        374993.448,
+        4698503.605,
+        117.604,
+        375502.969,
+        4699004.666,
+        156.532
+      ],
+      "bytes": 194770,
+      "sha256": "6dec50929dfa0cedd6201eac62db5393405ee54c5a2a4e22578d397ef6c1402a"
+    },
+    {
+      "file": "vegetation/375000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4699000,
+      "count": 1267,
+      "bounds": [
+        374996.193,
+        4698997.453,
+        117.642,
+        375503.561,
+        4699506.171,
+        176.057
+      ],
+      "bytes": 174275,
+      "sha256": "9edeffebd55df916f85c7ee1e41ee55d23e8fd63a1bf93be02f814c3890b45d5"
+    },
+    {
+      "file": "vegetation/375000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4699500,
+      "count": 1634,
+      "bounds": [
+        374995.483,
+        4699496.784,
+        116.784,
+        375503.79,
+        4700003.212,
+        212.552
+      ],
+      "bytes": 230962,
+      "sha256": "0376fde9bc5c213b607a10444d0a6eaa38947423a74a18418f422c53d8475594"
+    },
+    {
+      "file": "vegetation/375000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4700000,
+      "count": 2147,
+      "bounds": [
+        374997.434,
+        4699994.786,
+        117.397,
+        375499.915,
+        4700505.102,
+        215.335
+      ],
+      "bytes": 296577,
+      "sha256": "5ba5c8f33f91324d9beba80bd063ac2ae6fda99f0f7734421688d77cf9d64702"
+    },
+    {
+      "file": "vegetation/375000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4700500,
+      "count": 2190,
+      "bounds": [
+        374993.001,
+        4700495.531,
+        117.281,
+        375505.841,
+        4701006.297,
+        221.407
+      ],
+      "bytes": 307582,
+      "sha256": "45fb7bcc2fcdbb8ee0e691b8057178a137b0c3f430cb337e9d1c7b36e78d47bf"
+    },
+    {
+      "file": "vegetation/375000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4701000,
+      "count": 2184,
+      "bounds": [
+        374994.9,
+        4700995.668,
+        116.762,
+        375504.712,
+        4701503.485,
+        203.35
+      ],
+      "bytes": 305604,
+      "sha256": "199024e167bbfcfc8d07b27f22f85683eae8b821d05f95c6212bc2a95ee79785"
+    },
+    {
+      "file": "vegetation/375000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4701500,
+      "count": 1376,
+      "bounds": [
+        374994.222,
+        4701495.191,
+        116.438,
+        375504.367,
+        4702007.094,
+        186.824
+      ],
+      "bytes": 196129,
+      "sha256": "75ae8b5b06d892e1eff1ac56b4c6d15e7ea977402a769c4c763cc68081e79c09"
+    },
+    {
+      "file": "vegetation/375000_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375000,
+      "north": 4702000,
+      "count": 404,
+      "bounds": [
+        374997.569,
+        4701995.536,
+        116.427,
+        375501.207,
+        4702446.573,
+        154.61
+      ],
+      "bytes": 59226,
+      "sha256": "aca31e2a434c9cae53b865fe794b6b97c6663b99bc50170db52a05fb834991b3"
+    },
+    {
+      "file": "vegetation/375500_4696500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4696500,
+      "count": 3057,
+      "bounds": [
+        375493.429,
+        4696496.718,
+        207.609,
+        376004.846,
+        4697005.188,
+        323.729
+      ],
+      "bytes": 435026,
+      "sha256": "5d343c5202d5588bb3111d9945faf9480fbb5d3932fcbcf4539012f52b58d629"
+    },
+    {
+      "file": "vegetation/375500_4697000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4697000,
+      "count": 3628,
+      "bounds": [
+        375493.705,
+        4696994.91,
+        197.724,
+        376005.552,
+        4697507.016,
+        298.02
+      ],
+      "bytes": 509532,
+      "sha256": "78b3f4269d622c8a9a8de87d10ddf8fae5eb002cafa09d16f0f248156508d008"
+    },
+    {
+      "file": "vegetation/375500_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4697500,
+      "count": 3684,
+      "bounds": [
+        375493.337,
+        4697496.194,
+        118.546,
+        376003.93,
+        4698004.76,
+        266.439
+      ],
+      "bytes": 520381,
+      "sha256": "1c022faa656f38ecdae49d7d006ab6b7858f9de10fc7969c586ac73527a06beb"
+    },
+    {
+      "file": "vegetation/375500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4698000,
+      "count": 1510,
+      "bounds": [
+        375498.12,
+        4697995.631,
+        116.916,
+        376005.817,
+        4698501.205,
+        206.954
+      ],
+      "bytes": 205977,
+      "sha256": "ee7a2a0d5b8481a6e864326f456bacab82787f049e19ae4f9c4d13a1039df9d6"
+    },
+    {
+      "file": "vegetation/375500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4698500,
+      "count": 986,
+      "bounds": [
+        375497.772,
+        4698497.416,
+        116.624,
+        376004.239,
+        4699005.096,
+        142.469
+      ],
+      "bytes": 125601,
+      "sha256": "6d6795453a337a45eaee4a650fba2b1051a00f0fcd625004ac33e244f8ed08be"
+    },
+    {
+      "file": "vegetation/375500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4699000,
+      "count": 1167,
+      "bounds": [
+        375493.223,
+        4698997.507,
+        116.51,
+        376003.486,
+        4699502.808,
+        146.429
+      ],
+      "bytes": 153370,
+      "sha256": "88188ddb96448c0f00eb9b38afa4156f2864473651f4b9c979cac22495e293ac"
+    },
+    {
+      "file": "vegetation/375500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4699500,
+      "count": 960,
+      "bounds": [
+        375498.206,
+        4699496.403,
+        116.595,
+        376003.045,
+        4700002.757,
+        143.425
+      ],
+      "bytes": 127291,
+      "sha256": "35c8e619dd79fbae763faa0e93ab0ca21838e57a7ab9b323e651e251f69821df"
+    },
+    {
+      "file": "vegetation/375500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4700000,
+      "count": 793,
+      "bounds": [
+        375502.735,
+        4699996.538,
+        116.886,
+        376004.6,
+        4700501.672,
+        148.044
+      ],
+      "bytes": 103340,
+      "sha256": "3efca16deb4e279cfbf88bc3d771a8f73aff8d6bb6a8297f8546f5ef7a77e221"
+    },
+    {
+      "file": "vegetation/375500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4700500,
+      "count": 734,
+      "bounds": [
+        375497.288,
+        4700497.019,
+        116.645,
+        376004,
+        4701003.673,
+        148.103
+      ],
+      "bytes": 100880,
+      "sha256": "28a02ab9b72c0ecde930c29b9259467cb0a64ffac895eeca98d0402334dbeafc"
+    },
+    {
+      "file": "vegetation/375500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4701000,
+      "count": 482,
+      "bounds": [
+        375495.453,
+        4700995.109,
+        116.651,
+        376003.433,
+        4701505.142,
+        154.969
+      ],
+      "bytes": 67820,
+      "sha256": "5f687b9f9a8f59e58bcbf67fa5d8e3f8197246499089555d52d480c6da11766a"
+    },
+    {
+      "file": "vegetation/375500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4701500,
+      "count": 1171,
+      "bounds": [
+        375496.982,
+        4701497.998,
+        116.435,
+        376006.115,
+        4702000.79,
+        157.28
+      ],
+      "bytes": 164410,
+      "sha256": "68e4d0307c4d3f41c907785baf029284a0f9db488341bbb5f8f88834249b84e3"
+    },
+    {
+      "file": "vegetation/375500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 375500,
+      "north": 4702000,
+      "count": 96,
+      "bounds": [
+        375498.469,
+        4701997.215,
+        116.69,
+        376001.441,
+        4702244.286,
+        142.99
+      ],
+      "bytes": 13835,
+      "sha256": "188851152c34d64fca18905e51a5eef0739de29276530b41b6f732112727e803"
+    },
+    {
+      "file": "vegetation/376000_4696500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4696500,
+      "count": 2657,
+      "bounds": [
+        375996.289,
+        4696499.015,
+        278.413,
+        376501.636,
+        4697004.003,
+        338.89
+      ],
+      "bytes": 357565,
+      "sha256": "ee9873a117b66193672465596855911bd0bc9a2c1b4901af1e03cf4498f28a7d"
+    },
+    {
+      "file": "vegetation/376000_4697000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4697000,
+      "count": 3312,
+      "bounds": [
+        375994.242,
+        4696996.122,
+        249.254,
+        376502.405,
+        4697504.211,
+        327.37
+      ],
+      "bytes": 446445,
+      "sha256": "8427181079601452fa9b0f94094a2795a5d87e9c43ec3ce029f4dc2181270e9e"
+    },
+    {
+      "file": "vegetation/376000_4697500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4697500,
+      "count": 2760,
+      "bounds": [
+        375991.086,
+        4697494.652,
+        180.917,
+        376501.661,
+        4698006.718,
+        294.411
+      ],
+      "bytes": 382803,
+      "sha256": "a3dcc2b7448358370b37166b807cd5118793abd7f7ebd6ac2652854086bd3710"
+    },
+    {
+      "file": "vegetation/376000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4698000,
+      "count": 3464,
+      "bounds": [
+        375995.362,
+        4697996.334,
+        117.601,
+        376504.924,
+        4698505.086,
+        265.449
+      ],
+      "bytes": 483927,
+      "sha256": "074a739a1e70b0514258b0fcf7007fe8477101da8ca942eaab0a3c452c8ae8ee"
+    },
+    {
+      "file": "vegetation/376000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4698500,
+      "count": 1696,
+      "bounds": [
+        375998.217,
+        4698495.275,
+        116.751,
+        376503.58,
+        4699004.315,
+        194.938
+      ],
+      "bytes": 235283,
+      "sha256": "050b237905d02b548ad507e6c8d46b08d6a732ec4e8ed1a2fcf7b74d116d9c81"
+    },
+    {
+      "file": "vegetation/376000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4699000,
+      "count": 2071,
+      "bounds": [
+        375996.582,
+        4698994.012,
+        116.801,
+        376502.983,
+        4699506.4,
+        152.53
+      ],
+      "bytes": 282802,
+      "sha256": "6c558d74394208858e016c9434aae1f79058b85369d8c8f226ee5ad189bcd3a5"
+    },
+    {
+      "file": "vegetation/376000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4699500,
+      "count": 1592,
+      "bounds": [
+        375995.109,
+        4699495.126,
+        117.896,
+        376503.334,
+        4700003.665,
+        149.225
+      ],
+      "bytes": 217230,
+      "sha256": "4e91949194720db0e616949e63c6da61c055ed478ea9996a965f50306a0dcf41"
+    },
+    {
+      "file": "vegetation/376000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4700000,
+      "count": 1718,
+      "bounds": [
+        375996.713,
+        4699996.041,
+        117.208,
+        376504.47,
+        4700506.685,
+        149.087
+      ],
+      "bytes": 234046,
+      "sha256": "10254d10ae6c73fd672319dd380ffe8f9372604b408163f1fbbdeb1debe8f648"
+    },
+    {
+      "file": "vegetation/376000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4700500,
+      "count": 1641,
+      "bounds": [
+        375995.901,
+        4700496.149,
+        116.651,
+        376505.403,
+        4701006.624,
+        147.481
+      ],
+      "bytes": 220083,
+      "sha256": "89db012a55301bc0eb0ed3b222a7b73e33a0021e8f90b02fa510a257c6cab224"
+    },
+    {
+      "file": "vegetation/376000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4701000,
+      "count": 953,
+      "bounds": [
+        375996.404,
+        4700994.431,
+        116.492,
+        376504.821,
+        4701505.696,
+        154.229
+      ],
+      "bytes": 130711,
+      "sha256": "7d0ff073b87c5f64c43648215c18b02b357e449c99025a693986686e4c05a8f2"
+    },
+    {
+      "file": "vegetation/376000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4701500,
+      "count": 1422,
+      "bounds": [
+        375993.113,
+        4701496.888,
+        116.453,
+        376505.823,
+        4702006.059,
+        156.856
+      ],
+      "bytes": 203123,
+      "sha256": "b5e4b054a9d8c262f8057e6ce4e79f1fbdae6ac8a886aa0806226691225b6ff2"
+    },
+    {
+      "file": "vegetation/376000_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376000,
+      "north": 4702000,
+      "count": 387,
+      "bounds": [
+        375997.666,
+        4701995.121,
+        116.613,
+        376506.411,
+        4702326.847,
+        151.906
+      ],
+      "bytes": 55674,
+      "sha256": "601a852e57beec5bd2b85d44ad804f25936f2ee53287f57fc60fb610d2e7d5c8"
+    },
+    {
+      "file": "vegetation/376500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4698000,
+      "count": 2634,
+      "bounds": [
+        376496.948,
+        4697997.826,
+        182.889,
+        377003.797,
+        4698504.732,
+        284.395
+      ],
+      "bytes": 358492,
+      "sha256": "a9fb796eb2377f50a9c91c48417edc907d77f62f1656722e39fc56dde2176b6b"
+    },
+    {
+      "file": "vegetation/376500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4698500,
+      "count": 2302,
+      "bounds": [
+        376496.039,
+        4698495.678,
+        119.481,
+        377004.86,
+        4699006.868,
+        255.83
+      ],
+      "bytes": 315086,
+      "sha256": "c07ae493ac6ef4fdf838774bd8608930727d9cb453a2014945916ffba833fd50"
+    },
+    {
+      "file": "vegetation/376500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4699000,
+      "count": 2088,
+      "bounds": [
+        376494.693,
+        4698996.023,
+        118.497,
+        377003.131,
+        4699503.725,
+        196.692
+      ],
+      "bytes": 288404,
+      "sha256": "623c3c369a194bc9888a8c38cf0fc42033459904f5061258d4c9f99ffd2a77f9"
+    },
+    {
+      "file": "vegetation/376500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4699500,
+      "count": 1069,
+      "bounds": [
+        376495.58,
+        4699495.579,
+        121.083,
+        377004.951,
+        4700002.121,
+        167.546
+      ],
+      "bytes": 145214,
+      "sha256": "7db3fb79dc60d91e1e34c4ae1ddc232fd8d21ab4adce32f2748b65ca088e97ad"
+    },
+    {
+      "file": "vegetation/376500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4700000,
+      "count": 1865,
+      "bounds": [
+        376495.388,
+        4699994.752,
+        117.772,
+        377003.948,
+        4700505.517,
+        151.226
+      ],
+      "bytes": 253334,
+      "sha256": "4e3b7dcca025fa677a36cad6c642428f1c28ff7c3fd672797038955bdcbc005f"
+    },
+    {
+      "file": "vegetation/376500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4700500,
+      "count": 1961,
+      "bounds": [
+        376496.228,
+        4700494.54,
+        117.665,
+        377004.341,
+        4701004.699,
+        148.493
+      ],
+      "bytes": 267657,
+      "sha256": "963d92b1589bd52ca3e5585f301884dd5ab3aeee67046f6c7fe655067bc3449e"
+    },
+    {
+      "file": "vegetation/376500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4701000,
+      "count": 1655,
+      "bounds": [
+        376496.944,
+        4700996.44,
+        116.616,
+        377006.355,
+        4701505.236,
+        162.801
+      ],
+      "bytes": 227705,
+      "sha256": "01221d61b650ebb554b0384b1426d3e04bede810db0509c881284c1dc714b0cf"
+    },
+    {
+      "file": "vegetation/376500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4701500,
+      "count": 1163,
+      "bounds": [
+        376494.652,
+        4701495.192,
+        116.885,
+        377004.652,
+        4702005.637,
+        167.287
+      ],
+      "bytes": 165739,
+      "sha256": "99cb45429083139e33f0133eabb7097cb1ab19b7f25e7c493d5a9942bd0e5b13"
+    },
+    {
+      "file": "vegetation/376500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 376500,
+      "north": 4702000,
+      "count": 1977,
+      "bounds": [
+        376493.367,
+        4701995.819,
+        116.648,
+        377007.139,
+        4702502.835,
+        198.166
+      ],
+      "bytes": 274575,
+      "sha256": "abdf88d09b3412bdca0262f032160f21b6b46d23792c6ac337bd5ce3e8a98e4f"
+    },
+    {
+      "file": "vegetation/377000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4698000,
+      "count": 1775,
+      "bounds": [
+        376995.899,
+        4697997.212,
+        224.793,
+        377502.543,
+        4698503.272,
+        296.05
+      ],
+      "bytes": 236452,
+      "sha256": "ea7af1bddc056731da83f2e14ec2bc01c301b8cf7b72572702e739e9e2d1390f"
+    },
+    {
+      "file": "vegetation/377000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4698500,
+      "count": 1749,
+      "bounds": [
+        376995.03,
+        4698496.904,
+        180.48,
+        377505.114,
+        4699005.444,
+        258.489
+      ],
+      "bytes": 243196,
+      "sha256": "8473638d85a7605b931b4e5aa755ab98c5ae25c697d7d15bb84e9fed539139c6"
+    },
+    {
+      "file": "vegetation/377000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4699000,
+      "count": 2284,
+      "bounds": [
+        376996.038,
+        4698994.19,
+        126.612,
+        377506.211,
+        4699507.183,
+        214.771
+      ],
+      "bytes": 317869,
+      "sha256": "210e68d603bd4ad62d35b1b67de964deace07a1b58cb9eef65737faaaf345a12"
+    },
+    {
+      "file": "vegetation/377000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4699500,
+      "count": 1794,
+      "bounds": [
+        376998.026,
+        4699493.925,
+        122.763,
+        377505.603,
+        4700004.503,
+        208.932
+      ],
+      "bytes": 249337,
+      "sha256": "d1ca3bee5730ced3250cd1dff3e68dcb577fcfe9b1d362124b8c2febee84ef4d"
+    },
+    {
+      "file": "vegetation/377000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4700000,
+      "count": 2159,
+      "bounds": [
+        376996.243,
+        4699995.666,
+        119.378,
+        377503.473,
+        4700507.858,
+        217.754
+      ],
+      "bytes": 304732,
+      "sha256": "31df46a41768dd4ab576ddd73dfaa3f90d77a09f99847a30fa543d2423eba10b"
+    },
+    {
+      "file": "vegetation/377000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4700500,
+      "count": 2256,
+      "bounds": [
+        376994.906,
+        4700495.872,
+        118.5,
+        377503.519,
+        4701003.847,
+        236.259
+      ],
+      "bytes": 314152,
+      "sha256": "484f517c4475b3f9ae52ed600e49975964745065b853a89065723f4897f26c05"
+    },
+    {
+      "file": "vegetation/377000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4701000,
+      "count": 2749,
+      "bounds": [
+        376996.82,
+        4700995.447,
+        117.976,
+        377506.733,
+        4701504.942,
+        246.162
+      ],
+      "bytes": 387401,
+      "sha256": "25f44cdbd3396394dbcd8a95efa7584bfab3eed55c1478697b1c1b4afad6dfaa"
+    },
+    {
+      "file": "vegetation/377000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4701500,
+      "count": 2596,
+      "bounds": [
+        376994.86,
+        4701495.051,
+        124.855,
+        377505.394,
+        4702004.839,
+        242.746
+      ],
+      "bytes": 370145,
+      "sha256": "13a11b2b895bcb654ef7126f96d79b6bb102e81ffafdb877930153967ee218f0"
+    },
+    {
+      "file": "vegetation/377000_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377000,
+      "north": 4702000,
+      "count": 2987,
+      "bounds": [
+        376994.905,
+        4701993.977,
+        139.003,
+        377504.071,
+        4702504.226,
+        259.145
+      ],
+      "bytes": 426943,
+      "sha256": "d5e67548f9c12a02d62a826df7aa0c85f99f52632642d441ed599e8d328ab576"
+    },
+    {
+      "file": "vegetation/377500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4698000,
+      "count": 2439,
+      "bounds": [
+        377495.612,
+        4697997.213,
+        195.004,
+        378004.515,
+        4698504.415,
+        292.871
+      ],
+      "bytes": 328870,
+      "sha256": "9f34b3f6ab310871cc6ce90b2924ee0e43b9acc2811968000f8c82d1b83e388c"
+    },
+    {
+      "file": "vegetation/377500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4698500,
+      "count": 2779,
+      "bounds": [
+        377494.388,
+        4698494.892,
+        140.146,
+        378003.794,
+        4699005.798,
+        240.641
+      ],
+      "bytes": 392762,
+      "sha256": "c3885051552263bffd4d801cadd1c36ea767ecb4b5d6eb7bc4e4da0ffe9ebd1c"
+    },
+    {
+      "file": "vegetation/377500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4699000,
+      "count": 2415,
+      "bounds": [
+        377494.555,
+        4698994.889,
+        128.039,
+        378007.067,
+        4699504.76,
+        235.671
+      ],
+      "bytes": 335331,
+      "sha256": "f58604015c09729d0b9b321c6c208655d757e5893d0c6dcdcdd89638ce4b5b02"
+    },
+    {
+      "file": "vegetation/377500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4699500,
+      "count": 1371,
+      "bounds": [
+        377494.029,
+        4699494.558,
+        157.577,
+        378004.907,
+        4700002.55,
+        265.083
+      ],
+      "bytes": 189255,
+      "sha256": "e2dfb156698d03ad7e057651f7b3e7b428d41b4fb2032cf12c8480f188e793ca"
+    },
+    {
+      "file": "vegetation/377500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4700000,
+      "count": 1711,
+      "bounds": [
+        377496.99,
+        4699993.098,
+        163.862,
+        378004.332,
+        4700503.88,
+        264.538
+      ],
+      "bytes": 237775,
+      "sha256": "439f1b56b6cf2f728a0148a3d1a3916071ee4e6855644d94513f935ad03a54cc"
+    },
+    {
+      "file": "vegetation/377500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4700500,
+      "count": 1451,
+      "bounds": [
+        377494.177,
+        4700497.815,
+        195.818,
+        378004.054,
+        4701006.383,
+        275.769
+      ],
+      "bytes": 204162,
+      "sha256": "518196dcaf4e5f54f8ff658dee8eccfbc4a257c4861d85313a0e5b03b954d627"
+    },
+    {
+      "file": "vegetation/377500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4701000,
+      "count": 2172,
+      "bounds": [
+        377493.201,
+        4700993.073,
+        166.423,
+        378005.638,
+        4701505.425,
+        273.581
+      ],
+      "bytes": 309952,
+      "sha256": "290cb1661c80b5a54c5d6fcba07a64c37e14ed2150e173b09b936eda82862948"
+    },
+    {
+      "file": "vegetation/377500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4701500,
+      "count": 2240,
+      "bounds": [
+        377493.674,
+        4701495.489,
+        198.341,
+        378006.564,
+        4702004.376,
+        288.586
+      ],
+      "bytes": 319381,
+      "sha256": "17cf8686ed12d3ca9cd5dde3f6e7a7de94bfa5adb950171810dc217e0a8fe9a1"
+    },
+    {
+      "file": "vegetation/377500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 377500,
+      "north": 4702000,
+      "count": 2189,
+      "bounds": [
+        377494.257,
+        4701991.055,
+        219.063,
+        378007.268,
+        4702502.972,
+        292.258
+      ],
+      "bytes": 316270,
+      "sha256": "970e85a2d5cd762c82856e27f807931e0b3087c623f6f7308908ae2c59d00724"
+    },
+    {
+      "file": "vegetation/378000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4698000,
+      "count": 2980,
+      "bounds": [
+        377996.006,
+        4697996.964,
+        158.819,
+        378505.495,
+        4698505.497,
+        261.816
+      ],
+      "bytes": 422582,
+      "sha256": "5a2fdc42fd53a6bd3e851b463ee73c792941d7d5b349c564c7fbb1d61f1a10d2"
+    },
+    {
+      "file": "vegetation/378000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4698500,
+      "count": 2941,
+      "bounds": [
+        377993.852,
+        4698494.85,
+        154.677,
+        378505.229,
+        4699005.272,
+        255.984
+      ],
+      "bytes": 420699,
+      "sha256": "a2ef4f6fa1b0c9515549cfd90a411af8bff772904e8bbb250b9adfddbe0ca66d"
+    },
+    {
+      "file": "vegetation/378000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4699000,
+      "count": 2349,
+      "bounds": [
+        377993.832,
+        4698992.977,
+        182.792,
+        378505.508,
+        4699504.402,
+        269.44
+      ],
+      "bytes": 329354,
+      "sha256": "445714d15a2b29f7843f27aae61d833cb6592c70a5c858164be05403ab3b4b62"
+    },
+    {
+      "file": "vegetation/378000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4699500,
+      "count": 2180,
+      "bounds": [
+        377997.967,
+        4699493.023,
+        216.338,
+        378506.681,
+        4700004.64,
+        283.624
+      ],
+      "bytes": 304378,
+      "sha256": "67a66c9780fc4c4181acb18646ddba08b80a81f950d60a50e950ebfa74ff94d5"
+    },
+    {
+      "file": "vegetation/378000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4700000,
+      "count": 1162,
+      "bounds": [
+        377995.798,
+        4699995.058,
+        218.153,
+        378501.664,
+        4700503.594,
+        305.663
+      ],
+      "bytes": 157573,
+      "sha256": "86993422e61f0be5f2721173eb0fdcea89b9a3a04bfd6bbde3bbf002c67b8d6f"
+    },
+    {
+      "file": "vegetation/378000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4700500,
+      "count": 1511,
+      "bounds": [
+        377997.719,
+        4700495.465,
+        210.671,
+        378506.307,
+        4701004.937,
+        301.646
+      ],
+      "bytes": 207724,
+      "sha256": "8832411ba6fe688d74168c0fe1d60668054a1d9e3854d5253c20e7523711f716"
+    },
+    {
+      "file": "vegetation/378000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4701000,
+      "count": 1540,
+      "bounds": [
+        377995.217,
+        4700992.747,
+        207.214,
+        378502.947,
+        4701502.868,
+        289.521
+      ],
+      "bytes": 215004,
+      "sha256": "bc8fc41a75a6db51f85bc7ca18b397c219a7d84dfa7c571aaac35a025703e987"
+    },
+    {
+      "file": "vegetation/378000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4701500,
+      "count": 1825,
+      "bounds": [
+        377993.831,
+        4701496.09,
+        245.341,
+        378504.231,
+        4702005.145,
+        307.602
+      ],
+      "bytes": 256389,
+      "sha256": "6bc81eeefbbca018fbba1c534de8623f5d31ed7cd8b18656ee1897ea831f23ed"
+    },
+    {
+      "file": "vegetation/378000_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378000,
+      "north": 4702000,
+      "count": 2511,
+      "bounds": [
+        377993.928,
+        4701993.492,
+        253.395,
+        378506.503,
+        4702504.499,
+        318.551
+      ],
+      "bytes": 358828,
+      "sha256": "26332b78aa383bfba6b519dd82b73aa15a6de1af673a92096689667de6f10b0f"
+    },
+    {
+      "file": "vegetation/378500_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4698000,
+      "count": 2975,
+      "bounds": [
+        378494.374,
+        4697996.702,
+        166.256,
+        379005.147,
+        4698506.059,
+        267.259
+      ],
+      "bytes": 421735,
+      "sha256": "b597ce787cce8329bb4a9aae5369f1c9f322518e06a32ecb2e9cd8a4a25b5deb"
+    },
+    {
+      "file": "vegetation/378500_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4698500,
+      "count": 2479,
+      "bounds": [
+        378492.982,
+        4698496.635,
+        204.381,
+        379001.874,
+        4699007.929,
+        281.952
+      ],
+      "bytes": 345487,
+      "sha256": "ce2637faaeea84563f27f5c5933b066b92ca3c9890397c8beae46e7a8aed7e64"
+    },
+    {
+      "file": "vegetation/378500_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4699000,
+      "count": 2326,
+      "bounds": [
+        378493.797,
+        4698993.667,
+        229.975,
+        379004.524,
+        4699504.789,
+        295.546
+      ],
+      "bytes": 324582,
+      "sha256": "0cb7166d07e5ce57388032d1572414d4450d4ff7aa3049c6ad5bba8ad457028e"
+    },
+    {
+      "file": "vegetation/378500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4699500,
+      "count": 1609,
+      "bounds": [
+        378493.966,
+        4699494.449,
+        230.194,
+        379002.062,
+        4700002.974,
+        306.576
+      ],
+      "bytes": 218420,
+      "sha256": "b653d968a162ec834b7df014d292b43aa03c428beeb8445cf3432c81cdcc2b2e"
+    },
+    {
+      "file": "vegetation/378500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4700000,
+      "count": 1346,
+      "bounds": [
+        378498.005,
+        4699996.041,
+        233.932,
+        379004.084,
+        4700501.158,
+        321.322
+      ],
+      "bytes": 180089,
+      "sha256": "4f635d498bac92c146913ef63ac9a21edbccdc2de997b53b527ecb389e8981da"
+    },
+    {
+      "file": "vegetation/378500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4700500,
+      "count": 1846,
+      "bounds": [
+        378495.169,
+        4700500.478,
+        238.458,
+        379003.618,
+        4701006.345,
+        319.863
+      ],
+      "bytes": 259634,
+      "sha256": "1993d768c4d4ee57f53f648622bc1649a3214ecaa5ab89b9cc1b2dff35663596"
+    },
+    {
+      "file": "vegetation/378500_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4701000,
+      "count": 1668,
+      "bounds": [
+        378495.672,
+        4700993.772,
+        238.546,
+        379004,
+        4701503.249,
+        300.538
+      ],
+      "bytes": 231379,
+      "sha256": "8bcc2a73bf3c06cc42af2a907d44e4785b460078a15950eafa14ae35e45fb40b"
+    },
+    {
+      "file": "vegetation/378500_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4701500,
+      "count": 1151,
+      "bounds": [
+        378497.019,
+        4701496.711,
+        262.296,
+        379004.22,
+        4702004.393,
+        310.061
+      ],
+      "bytes": 157716,
+      "sha256": "d3b83650d307a7cc7a7f6fefa498e69134a771e7d1e97fde475c9105903b4352"
+    },
+    {
+      "file": "vegetation/378500_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 378500,
+      "north": 4702000,
+      "count": 1264,
+      "bounds": [
+        378494.426,
+        4701997.229,
+        273.545,
+        379004.245,
+        4702503.598,
+        325.814
+      ],
+      "bytes": 183167,
+      "sha256": "e279d54de9e2c959d8e1423c2381de289178426e7b098c824b5ab05c973558ab"
+    },
+    {
+      "file": "vegetation/379000_4698000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4698000,
+      "count": 2046,
+      "bounds": [
+        378995.771,
+        4697997.6,
+        226.252,
+        379502.671,
+        4698503.248,
+        294.789
+      ],
+      "bytes": 277788,
+      "sha256": "ddd580aab428c3347b67e6a031807b00a2ad51358e4acdce9ab9e0bd26f12f49"
+    },
+    {
+      "file": "vegetation/379000_4698500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4698500,
+      "count": 1620,
+      "bounds": [
+        378995.827,
+        4698495.453,
+        247.945,
+        379501.964,
+        4699005.513,
+        300.388
+      ],
+      "bytes": 217314,
+      "sha256": "072e82bfa9d0909251b77dae57bd4e7799439076eaa026dcbd8e7e0bae5b3e92"
+    },
+    {
+      "file": "vegetation/379000_4699000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4699000,
+      "count": 2918,
+      "bounds": [
+        378996.314,
+        4698997.423,
+        260.544,
+        379502.334,
+        4699504.384,
+        314.394
+      ],
+      "bytes": 394322,
+      "sha256": "64ef8d6e7d5f26cd0b77f0096e557fb67305757f3398ad5483d63a900be6e28e"
+    },
+    {
+      "file": "vegetation/379000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4699500,
+      "count": 1262,
+      "bounds": [
+        378996.204,
+        4699495.634,
+        257.756,
+        379503.98,
+        4700003.191,
+        318.656
+      ],
+      "bytes": 174710,
+      "sha256": "c2d71950343bea00a711767536912de22c79afe7753aed3a77c2d11587c57349"
+    },
+    {
+      "file": "vegetation/379000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4700000,
+      "count": 1344,
+      "bounds": [
+        378994.641,
+        4699996.435,
+        252.317,
+        379504.393,
+        4700505.778,
+        325.817
+      ],
+      "bytes": 179997,
+      "sha256": "4c4d1ae2e96c298ac9583996a238d8ae49f76ba3496eec15751d20e899c5eda9"
+    },
+    {
+      "file": "vegetation/379000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4700500,
+      "count": 2513,
+      "bounds": [
+        378996.347,
+        4700495.677,
+        248.864,
+        379505.073,
+        4701005.601,
+        311.846
+      ],
+      "bytes": 349696,
+      "sha256": "7e1938f6d509af887347b35b4bbe55ba8ce678c09bb4ea85779f42bf59522a83"
+    },
+    {
+      "file": "vegetation/379000_4701000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4701000,
+      "count": 2076,
+      "bounds": [
+        378993.96,
+        4700993.046,
+        243.252,
+        379503.207,
+        4701502.749,
+        312.147
+      ],
+      "bytes": 290443,
+      "sha256": "d4429c350134faa712fb9152aa24848a58817c7f5493299cbd7cb82ba8cf4ef1"
+    },
+    {
+      "file": "vegetation/379000_4701500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4701500,
+      "count": 1293,
+      "bounds": [
+        378997.386,
+        4701498.081,
+        278.706,
+        379502.976,
+        4702003.91,
+        318.495
+      ],
+      "bytes": 180299,
+      "sha256": "f2f6572f05419186e5f57f304ae031a134098928d9f837ddf344619ed5a9ba1c"
+    },
+    {
+      "file": "vegetation/379000_4702000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379000,
+      "north": 4702000,
+      "count": 1403,
+      "bounds": [
+        378993.588,
+        4701996.864,
+        281.009,
+        379502.947,
+        4702503.111,
+        324.133
+      ],
+      "bytes": 198690,
+      "sha256": "c5899f6675e5702062d0643fb0ffd59fe9e46745d50509f2f743c871158fcd6d"
+    },
+    {
+      "file": "vegetation/379500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379500,
+      "north": 4699500,
+      "count": 1606,
+      "bounds": [
+        379495.2,
+        4699498.551,
+        264.902,
+        380002.998,
+        4700001.783,
+        315.052
+      ],
+      "bytes": 218901,
+      "sha256": "4b8f0e7fd7c88f5614f29c5dacaa7784ebb69e6ed1a49631702ab5cfe3e2de80"
+    },
+    {
+      "file": "vegetation/379500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379500,
+      "north": 4700000,
+      "count": 573,
+      "bounds": [
+        379495.137,
+        4699998.213,
+        277.173,
+        380001.457,
+        4700502.423,
+        312.916
+      ],
+      "bytes": 76174,
+      "sha256": "869ba767f1679ae00d0543f7ad69cdde3f304f89850c32b488e5bca17c1feee7"
+    },
+    {
+      "file": "vegetation/379500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 379500,
+      "north": 4700500,
+      "count": 1911,
+      "bounds": [
+        379495.939,
+        4700497.489,
+        254.139,
+        380002.047,
+        4701003.547,
+        313.423
+      ],
+      "bytes": 254443,
+      "sha256": "e17bfcb092303e848fc94e52eebc3a05072befa51a5ddb23a20792e3e978e7e6"
+    },
+    {
+      "file": "vegetation/380000_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 380000,
+      "north": 4699500,
+      "count": 1141,
+      "bounds": [
+        379995.575,
+        4699534.529,
+        271.924,
+        380504.024,
+        4700002.197,
+        315.751
+      ],
+      "bytes": 161030,
+      "sha256": "493736194cdebece56513ed567d2097d63b0ed6ded01f13f400c6d20c9936384"
+    },
+    {
+      "file": "vegetation/380000_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 380000,
+      "north": 4700000,
+      "count": 473,
+      "bounds": [
+        380000.348,
+        4699998.546,
+        283.426,
+        380500.219,
+        4700501.647,
+        311.993
+      ],
+      "bytes": 64094,
+      "sha256": "2a4a7b4f8a25e601b79f79703f4a8ee73b77a438b38ed7e26021d133c6f61153"
+    },
+    {
+      "file": "vegetation/380000_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 380000,
+      "north": 4700500,
+      "count": 1125,
+      "bounds": [
+        379995.475,
+        4700497.914,
+        265.424,
+        380504.668,
+        4701003.755,
+        318.706
+      ],
+      "bytes": 159624,
+      "sha256": "0864890bca56f2419fd8eabbadd5b69c7d75694a2c0531bc3e887f9a8224310b"
+    },
+    {
+      "file": "vegetation/380500_4699500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 380500,
+      "north": 4699500,
+      "count": 1381,
+      "bounds": [
+        380494.692,
+        4699520.691,
+        279.442,
+        381001.927,
+        4699989.581,
+        325.676
+      ],
+      "bytes": 193217,
+      "sha256": "0cc2c07cd85509808e0f722537f236061a9b1e3a1182ac4f3bc9c1552a1ac506"
+    },
+    {
+      "file": "vegetation/380500_4700000.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 380500,
+      "north": 4700000,
+      "count": 1297,
+      "bounds": [
+        380500.254,
+        4699998.128,
+        290.373,
+        380971.716,
+        4700504.711,
+        335.779
+      ],
+      "bytes": 181884,
+      "sha256": "227be1a702430970e8558b7e668392f6c8f53c6464aaf985620249af50648e80"
+    },
+    {
+      "file": "vegetation/380500_4700500.city.jsonl.gz",
+      "layer": "vegetation",
+      "east": 380500,
+      "north": 4700500,
+      "count": 747,
+      "bounds": [
+        380496.468,
+        4700494.551,
+        279.991,
+        381003.388,
+        4701002.596,
+        329.384
+      ],
+      "bytes": 104170,
+      "sha256": "f3589f2ba439405b7fc9add75017cbda3b344452a64a39e716f7d87dd57858c0"
+    }
+  ]
+}
